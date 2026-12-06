@@ -201,14 +201,14 @@ export function HeaderNavigationMenu() {
                             "flex items-center justify-between gap-2",
                             "text-[12.5px] font-medium transition-all duration-150",
                             isActive
-                              ? "bg-white shadow-sm border-l-[3px] border-primary text-gray-900"
+                              ? "bg-white shadow-sm border-l-[3px] border-gray-800 text-gray-900"
                               : "border-l-[3px] border-transparent text-gray-500 hover:bg-white/70 hover:text-gray-800",
                           ].join(" ")}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Icon
                               className={`w-4 h-4 flex-shrink-0 ${
-                                isActive ? "text-primary" : "text-gray-400"
+                                isActive ? "text-gray-700" : "text-gray-400"
                               }`}
                             />
                             <span className="leading-tight truncate">
@@ -217,7 +217,7 @@ export function HeaderNavigationMenu() {
                           </div>
                           <ChevronRight
                             className={`w-3.5 h-3.5 flex-shrink-0 transition-opacity ${
-                              isActive ? "opacity-100 text-primary" : "opacity-0"
+                              isActive ? "opacity-100 text-gray-500" : "opacity-0"
                             }`}
                           />
                         </TabsTrigger>
@@ -253,8 +253,8 @@ export function HeaderNavigationMenu() {
                         {/* Panel header */}
                         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-white">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-                              <Icon className="w-4 h-4 text-primary" />
+                            <div className="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                              <Icon className="w-4 h-4 text-gray-600" />
                             </div>
                             <div>
                               <p className="text-[13px] font-bold text-gray-900 leading-tight">
@@ -301,7 +301,7 @@ export function HeaderNavigationMenu() {
                                               className="w-full h-full object-contain p-1"
                                             />
                                           </div>
-                                          <span className="text-[12.5px] text-gray-600 group-hover:text-primary transition-colors leading-tight">
+                                          <span className="text-[12.5px] text-gray-600 group-hover:text-gray-900 transition-colors leading-tight">
                                             {product.productName}
                                           </span>
                                         </Link>

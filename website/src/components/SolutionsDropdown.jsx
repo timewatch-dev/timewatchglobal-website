@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   NavigationMenuItem,
   NavigationMenuTrigger,
@@ -18,77 +19,55 @@ import {
 } from "lucide-react";
 import { solutions } from "@/data/menuItems";
 
-const CATEGORY_META = {
+const SOLUTION_META = {
   "Workforce & HR Solutions": {
     icon: Users,
     iconBg: "bg-sky-50",
     iconColor: "text-sky-600",
+    description:
+      "Manage attendance, shifts, payroll and field staff with biometric and mobile-based solutions.",
   },
   "Security Screening Solutions": {
     icon: ShieldCheck,
     iconBg: "bg-red-50",
     iconColor: "text-red-600",
+    description:
+      "Physical security systems including access control terminals and perimeter protection.",
   },
   "Facility & Membership Management": {
     icon: Building2,
     iconBg: "bg-emerald-50",
     iconColor: "text-emerald-600",
+    description:
+      "Canteen and gym management with biometric member check-in and usage tracking.",
   },
   "Visitor & Access Management": {
     icon: UserCheck,
     iconBg: "bg-violet-50",
     iconColor: "text-violet-600",
+    description:
+      "Turnstile gates, flap barriers, and visitor systems for controlled pedestrian access.",
   },
   "Inspection Detection Solutions": {
     icon: ScanSearch,
     iconBg: "bg-orange-50",
     iconColor: "text-orange-600",
+    description:
+      "X-ray scanners, metal detectors, explosive detectors, and vehicle inspection systems.",
   },
 };
 
-function CategoryCard({ category }) {
-  const meta = CATEGORY_META[category.category] || {
+export default function SolutionsDropdown({ getLinkClass }) {
+  const [active, setActive] = useState(solutions[0].category);
+
+  const activeSolution = solutions.find((s) => s.category === active) || solutions[0];
+  const meta = SOLUTION_META[active] || {
     icon: ChevronRight,
     iconBg: "bg-gray-50",
     iconColor: "text-gray-500",
+    description: "",
   };
   const Icon = meta.icon;
-
-  return (
-    <div className="bg-white p-4 hover:bg-gray-50/70 transition-colors group">
-      <Link
-        href={`/solutions/${category.categoryUrl}`}
-        className="flex items-center gap-2.5 mb-3"
-      >
-        <div
-          className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${meta.iconBg}`}
-        >
-          <Icon className={`w-4 h-4 ${meta.iconColor}`} />
-        </div>
-        <span className="font-semibold text-gray-800 text-[13px] leading-tight group-hover:text-primary transition-colors">
-          {category.category}
-        </span>
-        <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-primary ml-auto transition-colors" />
-      </Link>
-      <ul className="pl-[42px] space-y-1.5">
-        {category.subCategories.map((sub, j) => (
-          <li key={j}>
-            <Link
-              href={`/solutions/${category.categoryUrl}/${sub.subCategoryUrl}`}
-              className="text-[12.5px] text-gray-500 hover:text-primary transition-colors line-clamp-1 leading-snug"
-            >
-              {sub.subCategory}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-export default function SolutionsDropdown({ getLinkClass }) {
-  const topFour = solutions.slice(0, 4);
-  const inspection = solutions[4];
 
   return (
     <NavigationMenuItem>
@@ -99,64 +78,128 @@ export default function SolutionsDropdown({ getLinkClass }) {
       </NavigationMenuTrigger>
 
       <NavigationMenuContent className="p-0 !border-0 -translate-x-[46%]">
-        <div className="bg-white border border-gray-100 shadow-2xl rounded-xl overflow-hidden w-[860px]">
-
-          {/* 2×2 grid */}
-          <div className="grid grid-cols-2 gap-px bg-gray-100">
-            {topFour.map((category, i) => (
-              <CategoryCard key={i} category={category} />
-            ))}
-          </div>
-
-          {/* Inspection Detection — full width with horizontal links */}
-          {inspection && (() => {
-            const meta = CATEGORY_META[inspection.category] || {};
-            const Icon = meta.icon || ScanSearch;
-            return (
-              <div className="bg-gray-50/60 border-t border-gray-100 px-5 py-4">
-                <Link
-                  href={`/solutions/${inspection.categoryUrl}`}
-                  className="flex items-center gap-2.5 mb-3 group w-fit"
-                >
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${meta.iconBg || "bg-orange-50"}`}
-                  >
-                    <Icon className={`w-4 h-4 ${meta.iconColor || "text-orange-600"}`} />
-                  </div>
-                  <span className="font-semibold text-gray-800 text-[13px] group-hover:text-primary transition-colors">
-                    {inspection.category}
-                  </span>
-                  <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-primary transition-colors" />
-                </Link>
-                <ul className="pl-[42px] flex flex-wrap gap-x-5 gap-y-1.5">
-                  {inspection.subCategories.map((sub, j) => (
-                    <li key={j} className="flex items-center gap-1">
-                      <span className="w-1 h-1 rounded-full bg-gray-300 flex-shrink-0" />
-                      <Link
-                        href={`/solutions/${inspection.categoryUrl}/${sub.subCategoryUrl}`}
-                        className="text-[12.5px] text-gray-500 hover:text-primary transition-colors"
-                      >
-                        {sub.subCategory}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })()}
-
-          {/* Footer bar */}
-          <div className="bg-primary/[0.03] border-t border-gray-100 px-5 py-2.5 flex items-center justify-between">
-            <span className="text-[12px] text-gray-400">
-              Security and workforce management solutions
-            </span>
-            <Link
-              href="/solutions"
-              className="flex items-center gap-1 text-[12.5px] font-semibold text-primary hover:underline"
+        <div
+          className="bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden"
+          style={{ width: 860 }}
+        >
+          <div className="flex">
+            {/* ── Left sidebar ── */}
+            <div
+              className="bg-[#f8f9fb] border-r border-gray-100 flex-shrink-0 flex flex-col"
+              style={{ width: 240 }}
             >
-              View all solutions
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <div className="px-4 pt-4 pb-2">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                  By Solution
+                </span>
+              </div>
+
+              <div className="px-2 pb-2 flex flex-col gap-0.5 flex-1">
+                {solutions.map((sol, i) => {
+                  const m = SOLUTION_META[sol.category] || {};
+                  const SIcon = m.icon || ChevronRight;
+                  const isActive = active === sol.category;
+                  return (
+                    <button
+                      key={i}
+                      onMouseEnter={() => setActive(sol.category)}
+                      className={[
+                        "w-full text-left py-2.5 pl-3 pr-2.5 rounded-lg",
+                        "flex items-center justify-between gap-2",
+                        "text-[12.5px] font-medium transition-all duration-150",
+                        "border-l-[3px] cursor-pointer",
+                        isActive
+                          ? "bg-white shadow-sm border-gray-800 text-gray-900"
+                          : "border-transparent text-gray-500 hover:bg-white/70 hover:text-gray-800",
+                      ].join(" ")}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <SIcon
+                          className={`w-4 h-4 flex-shrink-0 ${
+                            isActive ? "text-gray-700" : "text-gray-400"
+                          }`}
+                        />
+                        <span className="leading-tight">{sol.category}</span>
+                      </div>
+                      <ChevronRight
+                        className={`w-3.5 h-3.5 flex-shrink-0 transition-opacity ${
+                          isActive ? "opacity-100 text-gray-500" : "opacity-0"
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Sidebar footer */}
+              <div className="px-4 py-3 border-t border-gray-100">
+                <Link
+                  href="/solutions"
+                  className="flex items-center gap-1.5 text-[12px] font-semibold text-primary hover:underline"
+                >
+                  All solutions
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* ── Right panel ── */}
+            <div className="flex-1 flex flex-col min-w-0">
+              {/* Panel header */}
+              <div className="px-6 py-4 border-b border-gray-100 flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-5 h-5 text-gray-600" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-bold text-gray-900 leading-tight">
+                      {activeSolution.category}
+                    </p>
+                    <p className="text-[11.5px] text-gray-400 mt-0.5 leading-snug">
+                      {meta.description}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`/solutions/${activeSolution.categoryUrl}`}
+                  className="flex items-center gap-1 text-[12px] font-semibold text-primary hover:underline flex-shrink-0 mt-1"
+                >
+                  Explore
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Subcategory image cards */}
+              <div className="p-5 overflow-y-auto max-h-[300px]">
+                <div className="grid grid-cols-3 gap-3">
+                  {activeSolution.subCategories.map((sub, j) => (
+                    <Link
+                      key={j}
+                      href={`/solutions/${activeSolution.categoryUrl}/${sub.subCategoryUrl}`}
+                      className="group rounded-xl border border-gray-100 overflow-hidden hover:border-primary/30 hover:shadow-md transition-all duration-200"
+                    >
+                      {/* Image */}
+                      <div className="h-[88px] bg-gray-50 overflow-hidden">
+                        <Image
+                          src={sub.subCategoryImage}
+                          alt={sub.subCategory}
+                          width={220}
+                          height={88}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      {/* Label */}
+                      <div className="px-3 py-2.5 flex items-center justify-between gap-1 bg-white">
+                        <span className="text-[11.5px] text-gray-700 group-hover:text-gray-900 transition-colors leading-snug line-clamp-2">
+                          {sub.subCategory}
+                        </span>
+                        <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 flex-shrink-0 transition-colors" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </NavigationMenuContent>
