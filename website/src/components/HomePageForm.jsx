@@ -75,7 +75,11 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
       onSubmit={handleSubmit}
     >
       {({ setFieldValue, values }) => (
-        <Form className="space-y-6">
+        <Form
+          className="space-y-6"
+          toolname="enquiryTool"
+          tooldescription="Submit a product or service enquiry to TimeWatch. Provide your name, email, phone, enquiry type, location, and message."
+        >
           {isSuccess && <EmailSuccessPopup />}
 
           <div

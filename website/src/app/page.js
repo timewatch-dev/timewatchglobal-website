@@ -1,5 +1,4 @@
 import BannerSwiper from "@/components/BannerSwiper";
-import BannerStaticSlide from "@/components/BannerStaticSlide";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import {
@@ -123,7 +122,6 @@ export default async function HomePage() {
 
       <main>
         <section>
-          <BannerStaticSlide />
           <BannerSwiper />
         </section>
         <div className="relative overflow-hidden hidden">

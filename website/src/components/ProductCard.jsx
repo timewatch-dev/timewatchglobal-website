@@ -91,6 +91,7 @@ export default function ProductCard({
               aria-label={`View ${name} product details`}
             >
               <Eye className="h-5 w-5 text-white" aria-hidden="true" />
+              <span className="sr-only">View {name} product details</span>
             </Link>
           </Button>
         </div>

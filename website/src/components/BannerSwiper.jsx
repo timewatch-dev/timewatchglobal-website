@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
 
@@ -12,11 +12,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function BannerSwiper() {
-  useEffect(() => {
-    const el = document.getElementById("banner-static");
-    if (el) el.style.display = "none";
-  }, []);
-
   return (
     <div className="relative">
       <Swiper
@@ -67,8 +62,9 @@ export default function BannerSwiper() {
                     src="/images/sliders/home/trueface-products.png"
                     alt="time-attendance-device"
                     fill
+                    priority
                     className="object-contain"
-                                        sizes="(max-width: 768px) 80vw, 50vw"
+                    sizes="(max-width: 768px) 80vw, 50vw"
                   />
                 </div>
               </div>
