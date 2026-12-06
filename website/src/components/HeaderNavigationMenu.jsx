@@ -46,6 +46,7 @@ const toTitleCase = (str) =>
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
 const PH = "/images/placeholder.jpeg";
+/* Mock images are placeholders — real API returns productImage field */
 
 const MOCK_PRODUCTS = [
   {
@@ -293,7 +294,7 @@ export function HeaderNavigationMenu() {
                                         >
                                           <div className="w-9 h-9 rounded-md bg-white border border-gray-100 flex-shrink-0 overflow-hidden shadow-sm">
                                             <Image
-                                              src={product.image || PH}
+                                              src={product.productImage || product.image || PH}
                                               alt={product.productName}
                                               width={36}
                                               height={36}
