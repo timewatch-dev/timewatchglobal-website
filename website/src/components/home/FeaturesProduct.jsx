@@ -1,7 +1,6 @@
 "use client";
 import React from "react";
 import ProductCard from "../ProductCard";
-import { motion } from "framer-motion";
 
 const FeaturesProduct = ({ publishedProducts }) => {
   const parentVariant = {

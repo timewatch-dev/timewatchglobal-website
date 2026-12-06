@@ -88,8 +88,9 @@ export default function ProductCard({
               href={`/products/${seoFriendlySlug(categoryName)}/${seoFriendlySlug(
                 subCategoryName
               )}/${seoFriendlySlug(name)}`}
+              aria-label={`View ${name} product details`}
             >
-              <Eye className="h-5 w-5 text-white" />
+              <Eye className="h-5 w-5 text-white" aria-hidden="true" />
             </Link>
           </Button>
         </div>

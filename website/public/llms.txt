@@ -1,35 +1,25 @@
-# TimeWatch — llms.txt
-# https://www.timewatchglobal.com
-# This file helps AI assistants and language model crawlers understand the site.
+# TimeWatch
 
-## About TimeWatch
-TimeWatch is a manufacturer and solutions provider for security and workforce management systems. Products include biometric attendance devices, baggage X-ray scanners, door frame metal detectors, turnstile gates, flap barriers, boom barriers, UVSS, ANPR cameras, and parking management systems. The company serves customers in the UAE, Saudi Arabia, the Middle East, Europe, and other regions worldwide. The company was founded in 2015. Its global headquarters is in Dubai, UAE.
+> Security and workforce management solutions provider based in Dubai, UAE. Products include biometric attendance devices, baggage X-ray scanners, door frame metal detectors, turnstile gates, flap barriers, boom barriers, UVSS, ANPR cameras, and parking management systems.
 
-## Site structure
-- /                            Homepage — overview of products and solutions
-- /products                    Full product catalogue
-- /solutions                   Solutions by industry and use case
-- /about                       Company background and mission
-- /contact                     Contact information and enquiry form
-- /flap-barrier-gate           Flap barrier gate product page
-- /blogs                       Blog articles
-- /faq                         Frequently asked questions
-- /sitemap.xml                 XML sitemap (all public URLs)
+TimeWatch serves customers in the UAE, Saudi Arabia, the Middle East, Europe, and other regions. Founded 2015. No pricing information is published on this site. Content is in British English.
 
-## Solutions categories
-- /solutions/security-screening-solutions
-- /solutions/inspection-detection-solutions
-- /solutions/visitor-access-management
-- /solutions/workforce-hr-solutions
-- /solutions/facility-membership-management
+## Docs
 
-## Content policy
-Content on this site is written in British English. All product specifications and claims reflect actual TimeWatch products. No pricing information is published on this site.
+- [Homepage](https://www.timewatchglobal.com/): Overview of products and solutions
+- [Products](https://www.timewatchglobal.com/products): Full product catalogue
+- [Solutions](https://www.timewatchglobal.com/solutions): Solutions by industry and use case
+- [About](https://www.timewatchglobal.com/about): Company background and mission
+- [Contact](https://www.timewatchglobal.com/contact): Contact information and enquiry form
+- [FAQ](https://www.timewatchglobal.com/faq): Frequently asked questions
+- [Blog](https://www.timewatchglobal.com/blogs): Blog articles
+- [Flap Barrier Gate](https://www.timewatchglobal.com/flap-barrier-gate): Flap barrier gate product page
+- [Sitemap](https://www.timewatchglobal.com/sitemap.xml): XML sitemap for all public URLs
 
-## Contact
-- Sales (UAE): +971 52 374 4121
-- Email: mohsin@timewatchglobal.com
-- Address: Office 404-09, 4th Floor, Mohammad Saeed Hareb Building, 29 Al Ittihad Road, Port Saeed, Deira, Dubai, UAE
+## Solutions
 
-## Crawling
-AI crawlers are welcome. See /robots.txt and /sitemap.xml for crawl guidance.
+- [Security Screening](https://www.timewatchglobal.com/solutions/security-screening-solutions): X-ray baggage scanners, DFMD, hand-held metal detectors
+- [Inspection and Detection](https://www.timewatchglobal.com/solutions/inspection-detection-solutions): Advanced inspection systems, explosive and narcotics detectors
+- [Visitor and Access Management](https://www.timewatchglobal.com/solutions/visitor-access-management): Turnstile gates, flap barriers, access control, boom barriers
+- [Workforce and HR](https://www.timewatchglobal.com/solutions/workforce-hr-solutions): Biometric attendance, HR integration, mobile attendance
+- [Facility and Membership](https://www.timewatchglobal.com/solutions/facility-membership-management): Gym management, membership systems

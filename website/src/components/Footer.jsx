@@ -133,13 +133,13 @@ const Footer = () => {
                 <span className="text-white pr-2 font-semibold">Email:</span>
                 <a
                   href="mailto:sales@timewatchglobal.com"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors py-1 inline-block"
                 >
                   sales@timewatchglobal.com
                 </a>
                 <a
                   href="mailto:mohsin@timewatchglobal.com"
-                  className="hover:text-white transition-colors"
+                  className="hover:text-white transition-colors py-1 inline-block"
                 >
                   mohsin@timewatchglobal.com
                 </a>

@@ -57,17 +57,15 @@ export function SearchBar() {
     setOpen(false);
   };
 
-  console.log("results", results)
-
   return (
     <>
       <button
         onClick={() => setOpen(true)}
+        aria-label="Search products"
         className="flex items-center justify-between gap-2 px-3 py-2 border. rounded-sm w-full text-sm hover:bg-muted transition"
       >
         <div className="flex items-center gap-x-2">
-          <Search className="w-6 h-6 text-primary cursor-pointer" />
-          {/* Search Products... */}
+          <Search className="w-6 h-6 text-primary cursor-pointer" aria-hidden="true" />
         </div>
       </button>
 
