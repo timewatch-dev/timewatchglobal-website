@@ -290,7 +290,7 @@ export function HeaderNavigationMenu() {
                                       <li key={subCatIndex}>
                                         <Link
                                           href={`/products/${seoFriendlySlug(pro.categoryName)}/${seoFriendlySlug(subCat.subCategoryName)}/${seoFriendlySlug(product.productName)}`}
-                                          className="flex items-center gap-2.5 py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors group"
+                                          className="flex items-center gap-2.5 py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors group text-gray-600 hover:text-gray-900"
                                         >
                                           <div className="w-9 h-9 rounded-md bg-white border border-gray-100 flex-shrink-0 overflow-hidden shadow-sm">
                                             <Image
@@ -299,9 +299,10 @@ export function HeaderNavigationMenu() {
                                               width={36}
                                               height={36}
                                               className="w-full h-full object-contain p-1"
+                                              onError={(e) => { e.currentTarget.src = PH; }}
                                             />
                                           </div>
-                                          <span className="text-[12.5px] text-gray-600 group-hover:text-gray-900 transition-colors leading-tight">
+                                          <span className="text-[12.5px] leading-tight">
                                             {product.productName}
                                           </span>
                                         </Link>
