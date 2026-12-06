@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Walk-Through Metal Detector | Multi-Zone Entry Screening  | TimeWatch Infocom",
+  title: "Walk-Through Metal Detector | Multi-Zone Entry Screening | TimeWatch",
   description:
-    "Ensure secure entry at airports, metro stations, stadiums & offices with TimeWatch Walk-Through Metal Detector. 8-zone detection, audio-visual alerts & high throughput.",
-      alternates: {
+    "Ensure secure entry at airports, metro stations, stadiums, and offices with TimeWatch Walk-Through Metal Detector. 8-zone detection, audio-visual alerts, and high throughput.",
+  alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/walk-through-metal-detector",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/walk-through-metal-detector",
+  },
+  openGraph: {
+    title: "Walk-Through Metal Detector | Multi-Zone Entry Screening | TimeWatch",
+    description:
+      "Ensure secure entry at airports, metro stations, stadiums, and offices with TimeWatch Walk-Through Metal Detector. 8-zone detection, audio-visual alerts, and high throughput.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/walk-through-metal-detector",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/Walk-Through-Metal-Detector.png",
+        width: 1200,
+        height: 630,
+        alt: "Walk-Through Metal Detector | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -50,30 +66,29 @@ const relatedPages = [
 export default function HandHeldMetalDetectorTWHH100() {
   const faqs = [
     {
-      question:
-        "Can the scanner detect liquids and metallic threats accurately?",
+      question: "How many zones does the Walk-Through Metal Detector support?",
       answer:
-        "Yes, it automatically flags items like lighters, bottles, knives, and more using AI-enhanced image analysis and alerts.",
+        "The Walk-Through Metal Detector features an 8-zone detection system, allowing security staff to identify the exact location of metallic objects on the body for quicker screening.",
     },
     {
-      question: "Are the images and logs retrievable?",
+      question: "Is the Walk-Through Metal Detector suitable for airports and metro stations?",
       answer:
-        "Absolutely. Recorded imagery and video logs can be searched by item type or time, and exported for audit or review.",
+        "Yes, it is widely used in high-traffic areas such as airports, metro and railway stations, stadiums, and government buildings, offering reliable and fast screening.",
     },
     {
-      question: "Is the scanner suitable for mobile or remote deployment?",
+      question: "Does the Walk-Through Metal Detector offer adjustable sensitivity?",
       answer:
-        "Yes, its software supports remote management, live video feeds, and flexible replay features, making it ideal for both fixed and temporary checkpoints.",
+        "Yes, it comes with adjustable sensitivity levels, enabling operators to detect small metallic objects while avoiding false alarms from harmless items.",
     },
     {
-      question: "Is it compliant with international safety norms?",
+      question: "What types of alerts does the Walk-Through Metal Detector provide?",
       answer:
-        "Yes, it features low X-ray leakage rates (≤0.9 μSv/h), energy-efficient modes, and follows global safety standards.",
+        "It provides both audio and visual LED indicators, making it easier for security teams to quickly identify suspicious items.",
     },
     {
-      question: "Can it integrate with existing surveillance systems?",
+      question: "Where can the Walk-Through Metal Detector be installed?",
       answer:
-        "Yes, it supports PoE cameras, on-screen alerts, and seamless interface with security platforms.",
+        "It can be installed at airports, metro stations, stadiums, corporate offices, schools, shopping malls, and government institutions for advanced entry screening.",
     },
   ];
 
@@ -81,60 +96,22 @@ export default function HandHeldMetalDetectorTWHH100() {
 const schemaFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "How many zones does the Walk-Through Metal Detector support?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The Walk-Through Metal Detector features an 8-zone detection system, allowing security staff to identify the exact location of metallic objects on the body for quicker screening.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the Walk-Through Metal Detector suitable for airports and metro stations?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, it is widely used in high-traffic areas such as airports, metro and railway stations, stadiums, and government buildings, offering reliable and fast screening.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does the Walk-Through Metal Detector offer adjustable sensitivity?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, it comes with adjustable sensitivity levels, enabling operators to detect small metallic objects while avoiding false alarms from harmless items.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What types of alerts does the Walk-Through Metal Detector provide?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "It provides both audio and visual LED indicators, making it easier for security teams to quickly identify suspicious items.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Where can the Walk-Through Metal Detector be installed?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "It can be installed at airports, metro stations, stadiums, corporate offices, schools, shopping malls, and government institutions for advanced entry screening.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/Walk-Through-Metal-Detector.png"
@@ -245,11 +222,8 @@ const schemaFaq = {
             <li>Precise detection with 8-zone identification</li>
             <li>Smooth people movement with a high-throughput design</li>
             <li>Flexible installation for indoor and outdoor premises</li>
-            <li>Cost-effective and long-lasting security investment</li>
-            <li>
-              Backed by TimeWatch’s service support in India, UAE, and the
-              Middle East
-            </li>
+            <li>Reliable and long-lasting security investment</li>
+            <li>Backed by TimeWatch’s service and support network</li>
           </ul>
         </SolutionCard>
 
@@ -257,11 +231,7 @@ const schemaFaq = {
           <h2>Why Businesses Trust TimeWatch</h2>
 
           <p>
-            TimeWatch has been a leader in access control and security
-            solutions across India, the UAE, and the Middle East. With years
-            of expertise, our walk-through metal detectors are built to
-            handle the toughest security challenges while providing a
-            seamless user experience.
+            TimeWatch provides reliable access control and security solutions for high-traffic environments worldwide. With years of expertise, our walk-through metal detectors are built to handle the toughest security challenges while providing a seamless user experience.
           </p>
         </SolutionCard>
 

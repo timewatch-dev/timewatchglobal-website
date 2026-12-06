@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "X-Ray Baggage Scanner India & UAE | Enhance Security & Efficiency | TimeWatch Infocom",
+  title: "Advanced X-Ray Baggage Screening System | Security Screening | TimeWatch",
   description:
-    "Secure high-traffic facilities with TimeWatch’s advanced X-Ray baggage scanners. Deploy AI-enhanced screening at airports, metro stations, stadiums, and more across India and the Gulf.",
-      alternates: {
+    "Secure high-traffic facilities with TimeWatch X-Ray baggage scanners. AI-enhanced screening for airports, metro stations, stadiums, and large events.",
+  alternates: {
     canonical:
-      "/solutions/security-screening-solutions/advanced-x-ray-baggage-screening",
+      "https://www.timewatchglobal.com/solutions/security-screening-solutions/advanced-x-ray-baggage-screening",
+  },
+  openGraph: {
+    title: "Advanced X-Ray Baggage Screening System | Security Screening | TimeWatch",
+    description:
+      "Secure high-traffic facilities with TimeWatch X-Ray baggage scanners. AI-enhanced screening for airports, metro stations, stadiums, and large events.",
+    url: "https://www.timewatchglobal.com/solutions/security-screening-solutions/advanced-x-ray-baggage-screening",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/baggage-scanner.png",
+        width: 1200,
+        height: 630,
+        alt: "X-Ray Baggage Screening System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -81,66 +97,28 @@ const faqs = [
 const schemaFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "Can the scanner detect liquids and metallic threats accurately?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, it automatically flags items like lighters, bottles, knives, and more using AI-enhanced image analysis and alerts.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Are the images and logs retrievable?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, recorded imagery and video logs can be searched by item type or time, and exported for audit or review.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is the scanner suitable for mobile or remote deployment?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, its software supports remote management, live video feeds, and replay features, making it ideal for both fixed and temporary checkpoints.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is it compliant with international safety norms?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, it features low X-ray leakage rates, energy-efficient modes, and follows global safety standards.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can it integrate with existing surveillance systems?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, it supports PoE cameras and seamless interface with existing security platforms.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/baggage-scanner.png"
         heroAlt="Consulting Hero"
         title="Advanced X-Ray Baggage Screening Systems for Airports, Metro Stations & Security Facilities"
-        intro="Ensuring safe and secure baggage screening is essential at busy hubs like airports in Delhi, railways in Mumbai, and airports in the Gulf. The TimeWatch X-Ray Baggage Scanner (TW100100) solution offers reliable, high-performance inspection for items ranging from standard luggage to palletized cargo-enhancing detection while maintaining fast throughput."
+        intro="Ensuring safe and secure baggage screening is essential at busy hubs like airports, metro stations, railways, and other security-critical facilities. The TimeWatch X-Ray Baggage Scanner (TW100100) solution offers reliable, high-performance inspection for items ranging from standard luggage to palletised cargo, enhancing detection while maintaining fast throughput."
         related={relatedPages}
       >
         <SolutionCard>
@@ -239,8 +217,7 @@ const schemaFaq = {
               recording
             </li>
             <li>
-              Scalability, adaptable from airports to large event venues
-              across India and the Gulf
+              Scalability, adaptable from airports to large event venues worldwide
             </li>
           </ul>
         </SolutionCard>

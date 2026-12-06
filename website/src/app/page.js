@@ -1,4 +1,5 @@
 import BannerSwiper from "@/components/BannerSwiper";
+import BannerStaticSlide from "@/components/BannerStaticSlide";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import {
@@ -46,11 +47,11 @@ export const metadata = {
   title:
     "Biometric Attendance, Baggage Scanners, DFMD, Parking & Security Automation Solutions | TimeWatch",
   description:
-    "TimeWatch offers advanced biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions. Your trusted partner for smart access control and security automation across India, the UAE, Saudi Arabia and international markets.",
+    "TimeWatch offers advanced biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions. Your trusted partner for smart access control and security automation in the UAE, Saudi Arabia, and international markets.",
   keywords:
     "biometric attendance system, access control system, baggage scanner, DFMD, boom barrier, parking management system, turnstile gate, full height turnstile, flap barrier, swing gate, visitor management system, UHF reader, UVSS, ANPR camera, automatic bollard, spike barrier, tyre killer, road blocker, security automation, AI face recognition, fingerprint attendance machine, palm vein recognition, cloud attendance software, vehicle access control, TimeWatch",
   alternates: {
-    canonical: "/",
+    canonical: "https://www.timewatchglobal.com/",
     // Reciprocal tags must also be added to timewatchindia.com and timewatchuae.com.
     // Add timewatcharabia.com (e.g. "en-sa"/"ar-sa") once its role is confirmed.
     languages: {
@@ -68,7 +69,7 @@ export const metadata = {
     type: "website",
     url: "/",
     siteName: "TimeWatch",
-    locale: "en_US",
+    locale: "en_GB",
   },
 };
 
@@ -122,6 +123,7 @@ export default async function HomePage() {
 
       <main>
         <section>
+          <BannerStaticSlide />
           <BannerSwiper />
         </section>
         <div className="relative overflow-hidden hidden">
@@ -262,7 +264,7 @@ export default async function HomePage() {
               <div className="flex items-center justify-center space-x-4 mb-2">
                 <span className="h-0.5 w-10 bg-primary"></span>
                 <span className="text-primary font-semibold">
-                  Best Solutions
+                  Our Solutions
                 </span>
                 <span className="h-0.5 w-10 bg-primary"></span>
               </div>
@@ -301,10 +303,11 @@ export default async function HomePage() {
                     </h3>
                     <Link
                       href="/solutions/inspection-detection-solutions/advanced-x-ray-baggage-screening"
+                      aria-label="Learn more about Advanced X-Ray Baggage Screening Systems"
                       className="flex items-center text-white group-hover:text-[#d63438] transition-colors"
                     >
                       <span className="font-medium">Learn More</span>
-                      <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" />
+                      <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
@@ -344,7 +347,7 @@ export default async function HomePage() {
                   <div className="md:w-2/5 relative overflow-hidden h-[180px] lg:h-[140px] xl:h-[180px]">
                     <Image
                       src="/images/solutions/entrance-system-home.jpg"
-                      alt="Crowd Management Solutions in India - Turnstile Gates"
+                      alt="Crowd Management Solutions - Turnstile Gates"
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-110"
                     />
@@ -352,7 +355,7 @@ export default async function HomePage() {
 
                   <div className="md:w-3/5 p-3 md:p-6 flex flex-col justify-between">
                     <h3 className="text-xl md:text-2xl lg:text-lg xl:text-2xl font-bold text-[#6d6f72] mb-3 line-clamp-3 group-hover:text-[#d63438] transition-colors">
-                      Crowd Management Solutions in India - Turnstile Gates
+                      Crowd Management Solutions - Turnstile Gates
                     </h3>
                     <span className="text-[#d63438] font-medium text-sm md:text-xl lg:text-sm xl:text-lg max-w-[200px]">
                       Security Solutions
@@ -393,7 +396,7 @@ export default async function HomePage() {
                 className="group bg-[#d63438] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#6d6f72] transition-all duration-300 flex items-center gap-2 mx-auto shadow-lg hover:shadow-xl w-fit"
               >
                 View All Solutions
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -526,18 +529,17 @@ export default async function HomePage() {
 
 
         {/* Our Clients */}
-        <section class="">
-          <div class="text-center mb-12">
-            <div class="flex items-center justify-center space-x-4 mb-2">
-              <span class="h-0.5 w-10 bg-primary"></span>
-              <span class="text-primary font-semibold">Trusted Worldwide</span>
-              <span class="h-0.5 w-10 bg-primary"></span>
+        <section className="">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center space-x-4 mb-2">
+              <span className="h-0.5 w-10 bg-primary"></span>
+              <span className="text-primary font-semibold">Trusted Worldwide</span>
+              <span className="h-0.5 w-10 bg-primary"></span>
             </div>
-            <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-2">
+            <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-2">
               Our Clients
             </h2>
-            <p class="text-xl text-secondary max-w-3xl mx-auto"> “Want to join our list of satisfied clients? Contact our team today!”
-              Get Catalog & Get a Free Consultation</p>
+            <p className="text-xl text-secondary max-w-3xl mx-auto">Want to join our clients? Contact our team today.</p>
 
           </div>
           <div className="container mx-auto grid gap-6 grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 items-center">
@@ -567,7 +569,7 @@ export default async function HomePage() {
               className="group bg-[#d63438] text-white px-8 py-4 rounded-full font-semibold hover:bg-[#6d6f72] transition-all duration-300 flex items-center gap-2 mx-auto shadow-lg hover:shadow-xl w-fit"
             >
               View All Clients
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform " />
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" aria-hidden="true" />
             </Link>
           </div>
         </section>
@@ -753,7 +755,7 @@ export default async function HomePage() {
                   Premises
                   <br /> with Smart Technology
                 </h2>
-                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                   Connect with our security experts today - claim your free
                   on-site consultation and see how we can protect your property!
                 </p>

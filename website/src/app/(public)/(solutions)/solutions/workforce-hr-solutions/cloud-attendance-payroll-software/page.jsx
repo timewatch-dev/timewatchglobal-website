@@ -2,16 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
-
 export const metadata = {
   title:
-    "Cloud-Based Attendance & Payroll Software in India | TimeWatch Infocom",
+    "Cloud Attendance & Payroll Software | Workforce Management | TimeWatch",
   description:
-    "Simplify attendance & payroll with TimeWatch's free cloud software for up to 250 users. Auto shift, mobile app, field staff tracking & payslip automation.",
+    "Simplify attendance and payroll with TimeWatch cloud software. Auto shift detection, mobile app, field staff tracking, and payslip automation.",
   alternates: {
     canonical:
-      "/solutions/workforce-hr-solutions/cloud-attendance-payroll-software",
+      "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/cloud-attendance-payroll-software",
+  },
+  openGraph: {
+    title: "Cloud Attendance & Payroll Software | Workforce Management | TimeWatch",
+    description:
+      "Simplify attendance and payroll with TimeWatch cloud software. Auto shift detection, mobile app, field staff tracking, and payslip automation.",
+    url: "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/cloud-attendance-payroll-software",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions-banner.png",
+        width: 1200,
+        height: 630,
+        alt: "Cloud Attendance & Payroll Software | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -51,103 +66,60 @@ const relatedPages = [
 export default function CloudAttendancePayrollSoftware() {
   const faqs = [
     {
-      question: "How To Get Started With Your Business?",
+      question: "Is the cloud software really free?",
       answer:
-        "Getting started with business consulting is a simple process. Start by booking a consultation call to discuss your specific business needs and challenges. We'll assess your current situation and develop a customized strategy.",
+        "Yes, TimeWatch provides 2 years of free access to its cloud-based attendance and payroll software for up to 250 users when you purchase select biometric devices.",
     },
     {
-      question: "What's The Twelve Application Process?",
+      question: "Can I manage field staff and office staff together?",
       answer:
-        "Our twelve-step application process involves comprehensive business analysis, strategy development, implementation planning, and ongoing support to ensure sustainable growth.",
+        "Yes, field staff can mark attendance via mobile with photo and GPS, while office staff can use biometric attendance devices. The system syncs all data in real-time.",
     },
     {
-      question: "What Should I Incorporate My Business?",
+      question: "Does it support multiple shifts?",
       answer:
-        "The best business structure depends on your specific situation, size, and goals. We'll help you evaluate options including LLC, Corporation, Partnership, and Sole Proprietorship.",
+        "Absolutely. The software supports auto shift detection, multiple shift management, and shift rostering for complex work schedules.",
     },
     {
-      question: "What Made You Love Golf This World?",
+      question: "How is payroll calculated?",
       answer:
-        "Our passion for business stems from helping entrepreneurs and companies achieve their full potential through strategic guidance and proven methodologies.",
+        "Payroll is automatically calculated based on attendance data, leaves, overtime, and applicable compliance deductions such as PF, ESI, TDS, and more.",
+    },
+    {
+      question: "Can I access the system remotely?",
+      answer:
+        "Yes, TimeWatch's attendance and payroll software is fully cloud-based, allowing you to manage and monitor employee data from anywhere, at any time.",
     },
   ];
 
-  // 🔒 Hidden SEO Schema FAQ (not shown on page)
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Is the cloud software really free?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeWatch provides 2 years of free access to its cloud-based attendance and payroll software for up to 250 users when you purchase select biometric devices.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I manage field staff and office staff together?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, field staff can mark attendance via mobile with photo and GPS, while office staff can use biometric attendance devices. The system syncs all data in real-time.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does it support multiple shifts?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. The software supports auto shift detection, multiple shift management, and shift rostering for complex work schedules.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How is payroll calculated?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Payroll is automatically calculated based on attendance data, leaves, overtime, and applicable compliance deductions such as PF, ESI, TDS, and more.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I access the system remotely?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeWatch’s attendance and payroll software is fully cloud-based, allowing you to manage and monitor employee data from anywhere, at any time.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
   return (
     <>
-      {/* Meta Info & Schema FAQ */}
-      <Head>
-        <title>
-          Cloud-Based Attendance & Payroll Software in India | TimeWatch
-        </title>
-        <meta
-          name="description"
-          content="Simplify attendance & payroll with TimeWatch's free cloud software for up to 250 users. Auto shift, mobile app, field staff tracking & payslip automation."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
+      />
 
       <SolutionShell
         heroSrc="/images/solutions-banner.png"
-        heroAlt="Consulting Hero"
-        title="Attendance & Payroll Management Software for Indian Businesses"
-        intro="TimeWatch India is your trusted technology partner for streamlining employee attendance, monitoring shifts, and managing payroll with unmatched accuracy and convenience. Designed to cater to the unique needs of the Indian business landscape, our advanced Attendance & Payroll Management Software is equally suitable for agile start-ups in Mumbai, growing SMEs in Bangalore, or established enterprises in Delhi NCR."
+        heroAlt="Attendance & Payroll Management Software"
+        title="Attendance & Payroll Management Software"
+        intro="TimeWatch is your technology partner for streamlining employee attendance, monitoring shifts, and managing payroll with accuracy and convenience. Our Attendance & Payroll Management Software is suitable for start-ups, growing SMEs, and established enterprises across all sectors."
         related={relatedPages}
       >
         <SolutionCard>
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/update-software.jpg"
-              alt="Attendance & Payroll Management Software for Indian Businesses"
+              alt="Attendance & Payroll Management Software"
               fill
               priority
               sizes="(max-width: 768px) 100vw, 50vw"
@@ -158,7 +130,7 @@ export default function CloudAttendancePayrollSoftware() {
           <h2>
             A Complete Solution for Attendance & Payroll
           </h2>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul className="list-disc pl-6 space-y-2">
             <li>
               <strong>Smarter Shift & Roster Management:</strong> Managing
               different shifts can be complex, especially for industries
@@ -251,9 +223,9 @@ export default function CloudAttendancePayrollSoftware() {
             overtime minute is accurately calculated. Businesses can set up
             multiple pay structures with allowances, deductions, and
             incentives tailored to different employee roles. The system
-            automatically handles statutory compliance for EPF, ESI, TDS,
-            Gratuity, Professional Tax, and other labour laws, helping
-            organizations avoid compliance headaches.
+            automatically handles statutory compliance deductions and
+            applicable labour law requirements, helping organisations
+            avoid compliance headaches.
           </p>
           <p>
             From bonus payouts to loan deductions, everything is automated.
@@ -268,22 +240,17 @@ export default function CloudAttendancePayrollSoftware() {
 
         <SolutionCard>
           <h2>
-            Trusted by Businesses Across India and Beyond
+            Trusted by Organisations Worldwide
           </h2>
 
           <p>
-            TimeWatch solutions are trusted by hundreds of organizations
-            across major Indian cities, including Mumbai, Delhi NCR,
-            Bangalore, Hyderabad, Chennai, Pune, Kolkata, Ahmedabad, and
-            Surat. Our reach is additionally expanding to international
-            markets such as the UAE, Saudi Arabia, Qatar, Oman, and various
-            European countries.
+            TimeWatch solutions are trusted by organisations worldwide.
+            Industries including IT, retail, manufacturing, healthcare,
+            education, logistics, and construction rely on TimeWatch for
+            their workforce management.
           </p>
           <p>
-            Industries like IT, retail, manufacturing, healthcare,
-            education, logistics, and construction rely on TimeWatch for
-            their workforce management, confident in our data security,
-            accuracy, and responsive customer support.
+            These organisations value TimeWatch for its data security, accuracy, and responsive customer support.
           </p>
         </SolutionCard>
 
@@ -303,8 +270,8 @@ export default function CloudAttendancePayrollSoftware() {
             small start-ups and enterprises with over 10,000 employees.
           </p>
           <p>
-            Whether you want to digitize HR records, automate payroll, track
-            a mobile workforce, or ensure compliance with Indian labour
+            Whether you want to digitise HR records, automate payroll, track
+            a mobile workforce, or ensure compliance with applicable labour
             laws, TimeWatch offers a single, unified solution that grows
             with your business.
           </p>

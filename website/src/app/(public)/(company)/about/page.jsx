@@ -16,81 +16,73 @@ import {
   DoorClosed,
 } from "lucide-react";
 import Image from "next/image";
-import Head from "next/head";
-
 export const metadata = {
-  title:
-    "About TimeWatch | Smart Access Control & Biometric Systems in India & GCC",
+  title: "About TimeWatch | Biometric Access Control & Security Automation",
   description:
-    "Discover TimeWatch | a leader in Time & Attendance, Access Control, and Security Automation. Serving businesses across India and the Gulf with AI-powered solutions.",
+    "TimeWatch designs biometric attendance, access control, and security automation solutions. We serve businesses worldwide with AI-powered technology.",
   alternates: {
-    canonical: "/about",
+    canonical: "https://www.timewatchglobal.com/about",
+  },
+  openGraph: {
+    title: "About TimeWatch | Biometric Access Control & Security Automation",
+    description:
+      "TimeWatch designs biometric attendance, access control, and security automation solutions. We serve businesses worldwide with AI-powered technology.",
+    url: "https://www.timewatchglobal.com/about",
+    siteName: "TimeWatch",
+    locale: "en_GB",
+    type: "website",
   },
 };
+const faqs = [
+  {
+    question: "What products does TimeWatch offer?",
+    answer:
+      "TimeWatch offers biometric attendance systems, access control solutions, entrance control devices, parking and traffic management systems, inspection control equipment including X-ray baggage scanners, software applications, UL-listed EM locks, and related accessories.",
+  },
+  {
+    question: "Which regions does TimeWatch serve?",
+    answer:
+      "TimeWatch serves businesses in the UAE, Saudi Arabia, Oman, Qatar, Europe, and other markets worldwide.",
+  },
+  {
+    question: "Does TimeWatch provide biometric attendance solutions?",
+    answer:
+      "Yes. TimeWatch provides AI-powered biometric attendance systems with face, fingerprint, palm, RFID, and password authentication for secure and contactless workforce management.",
+  },
+  {
+    question: "What industries does TimeWatch serve?",
+    answer:
+      "TimeWatch serves IT parks, government offices, hospitals, schools, factories, airports, public transport, retail, and commercial buildings.",
+  },
+  {
+    question: "Is TimeWatch software compatible with HR and payroll systems?",
+    answer:
+      "Yes. TimeWatch's software integrates with HRMS, payroll, visitor management, canteen, gym, and traffic systems for seamless automation and reporting.",
+  },
+  {
+    question: "Can I get a demo or consultation?",
+    answer:
+      "Yes. Visit our Contact page to speak with the TimeWatch team and request a demonstration.",
+  },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What products does TimeWatch offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "TimeWatch offers biometric attendance systems, access control solutions, entrance control devices, parking & traffic management systems, inspection control equipment (like X-ray baggage scanners), software applications, UL-listed EM locks, and related accessories.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Which regions does TimeWatch serve?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "TimeWatch operates across India (Delhi NCR, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Ahmedabad, Pune), the UAE, Saudi Arabia, Oman, Qatar, and parts of Europe.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does TimeWatch provide biometric attendance solutions?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, TimeWatch specializes in AI-powered biometric attendance systems with face, fingerprint, palm, RFID, and password authentication for secure and contactless workforce management.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What industries does TimeWatch serve?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "TimeWatch serves IT parks, government offices, hospitals, schools, factories, airports, public transport, retail, and commercial buildings.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is TimeWatch software compatible with HR and payroll systems?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes, TimeWatch's software suite integrates with HRMS, payroll, visitor management, canteen, gym, and traffic systems for seamless automation and reporting.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can I get a demo or consultation?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Absolutely! You can request a free demo by contacting the TimeWatch team via phone at +971 52 374 4121 or emailing mohsin@timewatchglobal.com.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 const aboutPage = () => {
   return (
     <>
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="">
         {/* Hero Section */}
         <section className="bg-gradient-to-br from-primary/10 to-[#6d6f72]/10 py-16">
@@ -116,9 +108,9 @@ const aboutPage = () => {
                   TimeWatch is an active technology developer specializing in
                   Biometric Attendance, Time & Attendance, Access Control, and
                   Workplace Automation. With a keen interest in security and
-                  employee productivity, we manufacture Time and Attendance
-                  solutions for companies in India, the UAE, the Middle East,
-                  and Europe.
+                  employee productivity, we develop Time and Attendance
+                  solutions for businesses in the UAE, the Middle East,
+                  Europe, and globally.
                 </p>
                 <p className="text-gray-600 mb-6">
                   Our journey is still ongoing, beginning with a dream to
@@ -270,8 +262,8 @@ const aboutPage = () => {
                   Our Mission
                 </h3>
                 <p className="text-gray-600">
-                  To design and develop world-class smart security and
-                  automation products under one roof, helping clients across{" "}
+                  To design and develop smart security and
+                  automation products, helping clients across{" "}
                   <strong>industries secure, manage,</strong> and automate their
                   premises effectively.
                 </p>
@@ -285,7 +277,7 @@ const aboutPage = () => {
                   Our Vision
                 </h3>
                 <p className="text-gray-600">
-                  To become one of the top five global leaders in{" "}
+                  To be recognised globally for quality in{" "}
                   <strong>
                     {" "}
                     Biometric Attendance, Time & Attendance, Access Control,
@@ -373,13 +365,29 @@ const aboutPage = () => {
         <section className="bg-gradient-to-br from-primary/10 to-[#6d6f72]/10 py-20 text-center">
           <div className="max-w-3xl mx-auto px-4">
             <h2 className="text-3xl font-bold text-[#6d6f72] mb-4">
-              Strong Presence in Major Country
+              Global Presence
             </h2>
             <p className="text-gray-700 mb-6">
-              We are actively serving customers in <strong>the UAE</strong> and{" "}
-              <strong>India</strong>, extending our presence to support
-              customers across other countries.
+              We are actively serving customers across <strong>the UAE</strong>,{" "}
+              <strong>the Middle East</strong>, Europe, and other regions worldwide.
             </p>
+          </div>
+        </section>
+
+        {/* Frequently Asked Questions */}
+        <section className="py-16 bg-white">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-3xl font-bold text-[#6d6f72] mb-10 text-center">
+              Frequently Asked Questions
+            </h2>
+            <dl className="space-y-6">
+              {faqs.map((faq, i) => (
+                <div key={i} className="border border-gray-200 rounded-xl p-6">
+                  <dt className="font-semibold text-[#6d6f72] mb-2">{faq.question}</dt>
+                  <dd className="text-gray-600">{faq.answer}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
       </div>

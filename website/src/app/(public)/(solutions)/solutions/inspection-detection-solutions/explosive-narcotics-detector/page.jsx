@@ -2,16 +2,32 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
   title:
-    "TW-NE200 Explosive & Narcotics Detector | Portable Trace & Vapour Scanner | TimeWatch Infocom",
+    "TW-NE200 Explosive & Narcotics Detector | Portable Trace Scanner | TimeWatch",
   description:
-    "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight, it delivers results within 3 seconds for airports, customs, and border security.",
-         alternates: {
+    "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight. Delivers results within 3 seconds.",
+  alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/explosive-narcotics-detector",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/explosive-narcotics-detector",
+  },
+  openGraph: {
+    title: "TW-NE200 Explosive & Narcotics Detector | Portable Trace Scanner | TimeWatch",
+    description:
+      "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight. Delivers results within 3 seconds.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/explosive-narcotics-detector",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/narcotics.jpg",
+        width: 1200,
+        height: 630,
+        alt: "TW-NE200 Explosive & Narcotics Detector | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -83,60 +99,22 @@ export default function HandHeldMetalDetectorTWHH100() {
 const schemaFaq = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What substances can TW-NE200 detect?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "It detects a wide range of explosives such as TNT, RDX, PETN, C4, and Semtex, as well as narcotics including cocaine, heroin, methamphetamine, cannabis, LSD, and more.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How fast does it provide results?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The TW-NE200 provides results in three seconds or less, making it ideal for high-traffic checkpoints.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Is it portable and easy to use?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. The device is compact, lightweight, and designed for simple wipe-based sampling without direct contact with threats.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the accuracy rate of TW-NE200?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The accuracy rate is above 99% with less than 1% false alarms.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Can the device store data for records?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. It supports real-time storage of over one million results with retrieval and export options.",
-      },
-    },
-  ],
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.question,
+    acceptedAnswer: { "@type": "Answer", text: f.answer },
+  })),
 };
 
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/narcotics.jpg"
@@ -149,8 +127,8 @@ const schemaFaq = {
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/narcotics-breaf.jpg"
-              alt="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
-              title="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
+              alt="TW-NE200 Explosive & Narcotics Detector | TimeWatch"
+              title="TW-NE200 Explosive & Narcotics Detector | TimeWatch"
               fill
               sizes="100"
               className="object-cover"
@@ -158,7 +136,7 @@ const schemaFaq = {
           </SolutionMedia>
 
           <h2>Key Benefits of TW-NE200</h2>
-       <ul class="list-disc pl-6 space-y-2">
+       <ul className="list-disc pl-6 space-y-2">
   <li><strong>Dual-Mode Detection:</strong> The TW-NE200 combines two modes in one device-explosives and narcotics detection-ensuring complete coverage.</li>
 
   <li><strong>Rapid Results:</strong> Provides test results in three seconds or less, improving security screening efficiency.</li>

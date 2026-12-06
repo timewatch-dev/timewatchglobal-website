@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "X-Ray Baggage Scanner India & UAE | Enhance Security & Efficiency | TimeWatch Infocom",
+  title: "Advanced X-Ray Baggage Screening System | Airport Security | TimeWatch",
   description:
-    "Secure high-traffic facilities with TimeWatch’s advanced X-Ray baggage scanners. Deploy AI-enhanced screening at airports, metro stations, stadiums, and more across India and the Gulf.",
+    "Secure high-traffic facilities with TimeWatch X-Ray baggage scanners. AI-enhanced screening for airports, metro stations, stadiums, and logistics hubs.",
   alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/advanced-x-ray-baggage-screening",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/advanced-x-ray-baggage-screening",
+  },
+  openGraph: {
+    title: "Advanced X-Ray Baggage Screening System | Airport Security | TimeWatch",
+    description:
+      "Secure high-traffic facilities with TimeWatch X-Ray baggage scanners. AI-enhanced screening for airports, metro stations, stadiums, and logistics hubs.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/advanced-x-ray-baggage-screening",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/baggage-scanner2.png",
+        width: 1200,
+        height: 630,
+        alt: "X-Ray Baggage Screening System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -81,73 +97,35 @@ export default function HandHeldMetalDetectorTWHH100() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Can the scanner detect liquids and metallic threats accurately?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, it automatically flags items like lighters, bottles, knives, and more using AI-enhanced image analysis and alerts.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Are the images and logs retrievable?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, recorded imagery and video logs can be searched by item type or time, and exported for audit or review.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the scanner suitable for mobile or remote deployment?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, its software supports remote management, live video feeds, and replay features, making it ideal for both fixed and temporary checkpoints.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is it compliant with international safety norms?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, it features low X-ray leakage rates, energy-efficient modes, and follows global safety standards.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can it integrate with existing surveillance systems?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, it supports PoE cameras and seamless interface with existing security platforms.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/baggage-scanner2.png"
         heroAlt="baggage-scanner"
         title="Advanced X-Ray Baggage Screening Systems for Airports, Metro Stations & Security Facilities"
-        intro="Ensuring safe and secure baggage screening is essential at busy hubs like airports in Delhi, railways in Mumbai, and airports in the Gulf. The TimeWatch X-Ray Baggage Scanner (TW100100) solution offers reliable, high-performance inspection for items ranging from standard luggage to palletized cargo-enhancing detection while maintaining fast throughput."
+        intro="Ensuring safe and secure baggage screening is essential at busy hubs like airports, metro stations, railways, and other high-security facilities. The TimeWatch X-Ray Baggage Scanner (TW100100) solution offers reliable, high-performance inspection for items ranging from standard luggage to palletised cargo, enhancing detection while maintaining fast throughput."
         related={relatedPages}
       >
         <SolutionCard>
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/baggage-scanner.jpg"
-              alt="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
-              title="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
+              alt="X-Ray Baggage Scanner | TimeWatch"
+              title="X-Ray Baggage Scanner | TimeWatch"
               fill
               sizes="100"
               className="object-cover"
@@ -155,7 +133,7 @@ export default function HandHeldMetalDetectorTWHH100() {
           </SolutionMedia>
 
           <h2>Key Features & Benefits</h2>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul className="list-disc pl-6 space-y-2">
             <li>
               <strong>
                 High-Definition X-Ray Imaging with AI Overlays:
@@ -215,10 +193,7 @@ export default function HandHeldMetalDetectorTWHH100() {
           <h2>Application Scenarios</h2>
           <ul>
             <li>
-              <strong>Metro & Railway Stations</strong> - In cities like
-              Delhi, Bengaluru, and Hyderabad, thousands of passengers move
-              daily. The TW-HH100 ensures smooth entry by detecting metallic
-              threats without causing delays.
+              <strong>Metro & Railway Stations</strong> - Thousands of passengers move through these environments daily. The scanner ensures smooth entry by detecting threats without causing delays.
             </li>
             <li>
               Airports, for securing check-in counters and cargo lanes
@@ -257,8 +232,7 @@ export default function HandHeldMetalDetectorTWHH100() {
               recording
             </li>
             <li>
-              Scalability, adaptable from airports to large event venues
-              across India and the Gulf
+              Scalability, adaptable from airports to large event venues worldwide
             </li>
           </ul>
         </SolutionCard>

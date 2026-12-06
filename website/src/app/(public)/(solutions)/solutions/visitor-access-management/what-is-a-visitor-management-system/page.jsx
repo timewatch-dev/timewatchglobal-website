@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Visitor Management System (VMS) in India & Middle East | TimeWatch Infocom",
+  title: "Visitor Management System | Smart & Secure Visitor Check-In | TimeWatch",
   description:
-    "Simplify visitor check-in and enhance workplace security with TimeWatch Visitor Management System. Ideal for offices, hospitals, schools & factories across India, UAE & GCC.",
+    "Simplify visitor check-in and enhance workplace security with TimeWatch Visitor Management System. Suitable for offices, hospitals, schools, and factories.",
   alternates: {
     canonical:
-      "/solutions/visitor-access-management/what-is-a-visitor-management-system",
+      "https://www.timewatchglobal.com/solutions/visitor-access-management/what-is-a-visitor-management-system",
+  },
+  openGraph: {
+    title: "Visitor Management System | Smart & Secure Visitor Check-In | TimeWatch",
+    description:
+      "Simplify visitor check-in and enhance workplace security with TimeWatch Visitor Management System. Suitable for offices, hospitals, schools, and factories.",
+    url: "https://www.timewatchglobal.com/solutions/visitor-access-management/what-is-a-visitor-management-system",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/visitor-management-system.png",
+        width: 1200,
+        height: 630,
+        alt: "Visitor Management System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -57,7 +73,7 @@ export default function WhatVisitorManagementSystem() {
     {
       question: "Can small businesses also use VMS?",
       answer:
-        "Yes, small offices and startups in India and the Middle East increasingly use VMS to simplify reception workflows and improve security.",
+        "Yes, small offices and startups increasingly use VMS to simplify reception workflows and improve security.",
     },
     {
       question: "How secure is a cloud-based Visitor Management System?",
@@ -74,95 +90,27 @@ export default function WhatVisitorManagementSystem() {
       answer:
         "Cloud-based systems can be set up within hours, while on-premise solutions may take a few days depending on integrations.",
     },
-    {
-      question: "What is the purpose of a visitor management system?",
-      answer:
-        "It streamlines visitor check-in, enhances security, and ensures professional and compliant visitor handling.",
-    },
-    {
-      question: "Is Visitor Management System (VMS) only for large businesses?",
-      answer:
-        "Not, small offices are increasingly using VMS systems to simplify front desk workflows.",
-    },
-    {
-      question: "How secure is a cloud-based visitor management system?",
-      answer:
-        "Cloud-based systems typically employ strong encryption, user authentication, and audit logs for secure and compliant usage.",
-    },
-    {
-      question: "Can VMS be customized for my industry?",
-      answer:
-        "Yes, most platforms let you configure workflows, capture fields, branding, and reporting to meet your specific needs.",
-    },
-    {
-      question: "Does a VMS require special hardware?",
-      answer:
-        "Usually, basic setups include tablets or kiosks, printers, ID scanners, and optionally, connectivity with access systems.",
-    },
-    {
-      question: "How long does it take to implement a VMS?",
-      answer:
-        "Cloud solutions can be ready in a few hours; on-prem setups typically take a few days, depending on integrations.",
-    },
   ];
 
   // 🔒 Hidden SEO Schema FAQ (not shown on page)
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is the purpose of a Visitor Management System?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "A Visitor Management System (VMS) streamlines check-ins, enhances workplace security, and ensures accurate visitor tracking with digital tools.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can small businesses also use VMS?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, small offices and startups in India and the Middle East increasingly use VMS to simplify reception workflows and improve security.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How secure is a cloud-based Visitor Management System?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Cloud-based VMS solutions use encryption, authentication, and secure audit logs to ensure visitor data is safe and compliant.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can VMS be customized for different industries?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, industries like IT, healthcare, manufacturing, and education can customize forms, workflows, and security rules to fit their needs.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does it take to implement a VMS?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Cloud-based systems can be set up within hours, while on-premise solutions may take a few days depending on integrations.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/visitor-management-system.png"
@@ -363,41 +311,24 @@ export default function WhatVisitorManagementSystem() {
               verification, and limited access policies.
             </li>
             <li>
-              <strong>
-                How can a Visitor Management System be customized to fit the
-                unique needs of different industries in India :
-              </strong>
-              Indian industries have diverse needs, and a robust VMS can be
-              tailored accordingly. For example, IT companies in Bengaluru
-              may prioritize confidentiality agreements and visitor badges,
-              while hospitals in Delhi might need health screening forms and
-              appointment tracking. Manufacturing plants may require safety
-              briefings and ID verification at check-in. Most modern systems
-              allow customization of check-in workflows, form fields,
-              security protocols, and branding to match industry and
-              compliance requirements.
-            </li>
-            <li>
-              <strong></strong>
+              <strong>How can a Visitor Management System be customised for different industries?</strong>
+              Different sectors have different needs. IT companies may prioritise confidentiality agreements and visitor badges, while hospitals may need health screening forms and appointment tracking. Manufacturing plants may require safety briefings and ID verification at check-in. Most modern systems allow customisation of check-in workflows, form fields, security protocols, and branding to match industry and compliance requirements.
             </li>
           </ul>
         </SolutionCard>
 
         <SolutionCard>
           <h2>
-            What are the potential challenges or drawbacks of transitioning
-            from a traditional paper log to a digital Visitor Management
-            System in India?
+            Challenges of transitioning from paper logs to a digital Visitor Management System
           </h2>
           <p>
             Switching to a digital system can bring some short-term
-            challenges, such as initial investment, training staff, and
-            resistance to change, especially in traditionally run Indian
-            businesses. There may also be reliability concerns in areas with
-            unstable internet connectivity. However, the long-term benefits,
-            like improved security, faster visitor processing, automated
-            compliance, and a more professional front-desk experience,
-            usually make the transition well worth it.
+            challenges, such as staff training and initial setup. There may
+            also be reliability concerns in areas with unstable internet
+            connectivity. However, the long-term benefits, including improved
+            security, faster visitor processing, automated compliance, and a
+            more professional front-desk experience, usually make the
+            transition well worth it.
           </p>
         </SolutionCard>
 

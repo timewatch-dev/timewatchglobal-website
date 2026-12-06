@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Crowd Management Solutions  Turnstile Gates & Flap Barriers | TimeWatch Infocom",
+  title: "Crowd Management Solutions | Turnstile Gates & Flap Barriers | TimeWatch",
   description:
-    "Ensure safe & efficient crowd flow with TimeWatch’s Turnstile Gates & Flap Barriers. Perfect for metros, railways, airports, schools, stadiums & events.",
+    "Ensure safe and efficient crowd flow with TimeWatch Turnstile Gates and Flap Barriers. Suitable for metro stations, airports, schools, stadiums, and events.",
   alternates: {
     canonical:
-      "/solutions/visitor-access-management/crowd-management-solutions-turnstile-gates-flap-barriers",
+      "https://www.timewatchglobal.com/solutions/visitor-access-management/crowd-management-solutions-turnstile-gates-flap-barriers",
+  },
+  openGraph: {
+    title: "Crowd Management Solutions | Turnstile Gates & Flap Barriers | TimeWatch",
+    description:
+      "Ensure safe and efficient crowd flow with TimeWatch Turnstile Gates and Flap Barriers. Suitable for metro stations, airports, schools, stadiums, and events.",
+    url: "https://www.timewatchglobal.com/solutions/visitor-access-management/crowd-management-solutions-turnstile-gates-flap-barriers",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/crowd.png",
+        width: 1200,
+        height: 630,
+        alt: "Crowd Management Solutions: Turnstile Gates & Flap Barriers | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -67,7 +83,7 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
     {
       question: "Do corporate offices also use flap barriers?",
       answer:
-        "Yes, many IT parks and corporate hubs in Delhi, Bangalore, Mumbai, and Hyderabad use turnstile gates to secure entry points.",
+        "Yes, many IT parks and corporate hubs use turnstile gates to secure entry points and manage staff access.",
     },
     {
       question: "Can these solutions reduce ticket fraud in metros and events?",
@@ -80,72 +96,27 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How do flap barriers and turnstiles help in crowd management?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "They regulate foot traffic, prevent unauthorized access, and ensure smooth entry and exit in high-footfall areas like metros, airports, and stadiums.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can these systems integrate with biometric and RFID?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, they seamlessly integrate with RFID cards, QR codes, and biometric devices for faster, more secure access.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Are they suitable for outdoor locations like stadiums?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. Our barriers are weather-resistant and designed for stadiums, malls, and outdoor events with heavy crowds.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do corporate offices also use flap barriers?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, many IT parks and corporate hubs in Delhi, Bangalore, Mumbai, and Hyderabad use turnstile gates to secure entry points.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can these solutions reduce ticket fraud in metros and events?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, integrating with QR and RFID-based ticketing systems helps minimize ticket fraud and unauthorized entry.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <title>
-          Cloud-Based Attendance & Payroll Software in India | TimeWatch
-        </title>
-        <meta
-          name="description"
-          content="Simplify attendance & payroll with TimeWatch's free cloud software for up to 250 users. Auto shift, mobile app, field staff tracking & payslip automation."
-        />
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/crowd.png"
-        heroAlt="Crowd Management Solutions in India - Turnstile Gates & Flap Barriers"
-        title="Crowd Management Solutions in India - Turnstile Gates & Flap Barriers"
-        intro="In a country like India, where metros, railways, airports, schools, and public events handle thousands of people every day, controlling crowd flow is essential for both safety and efficiency. Unmanaged entry points can lead to delays, revenue loss, and security risks."
+        heroAlt="Crowd Management Solutions: Turnstile Gates and Flap Barriers"
+        title="Crowd Management Solutions: Turnstile Gates and Flap Barriers"
+        intro="Metros, railways, airports, schools, and public events handle thousands of people every day. Controlling crowd flow is essential for both safety and efficiency. Unmanaged entry points can lead to delays, revenue loss, and security risks."
         related={relatedPages}
       >
         <SolutionCard>
@@ -164,10 +135,8 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
           <p>
             TimeWatch provides Crowd Management Solutions with Turnstile
             Gates and Flap Barriers, built to handle high-traffic conditions
-            in Indian metro cities like Delhi NCR, Mumbai, Bangalore,
-            Hyderabad, and Chennai. These solutions ensure smooth movement,
-            prevent unauthorized entry, and enhance overall safety at busy
-            facilities.
+            at busy facilities worldwide. These solutions ensure smooth
+            movement, prevent unauthorised entry, and enhance overall safety.
           </p>
         </SolutionCard>
 
@@ -196,7 +165,7 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
             <li>
               <strong>Heavy-Duty & Durable Design: </strong> Made with
               stainless steel and advanced motors, our gates and barriers
-              can withstand continuous use in crowded Indian environments.
+              can withstand continuous use in high-traffic environments.
             </li>
             <li>
               <strong>Centralized Monitoring & Reporting: </strong> Facility
@@ -211,13 +180,12 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
 
           <ul>
             <li>
-              <strong>Metro & Railway Stations:</strong> Indian metros and
-              railway stations see lakhs of passengers daily. Flap barriers
-              and turnstiles help regulate passenger entry during peak
-              hours, prevent overcrowding, and reduce ticket fraud by
-              integrating with RFID or QR-based ticketing systems. They
-              ensure safe, efficient, and reliable movement for daily
-              commuters.
+              <strong>Metro & Railway Stations:</strong> Metro and railway
+              stations see large numbers of passengers daily. Flap barriers
+              and turnstiles help regulate passenger entry during peak hours,
+              prevent overcrowding, and reduce ticket fraud by integrating
+              with RFID or QR-based ticketing systems. They ensure safe,
+              efficient, and reliable movement for daily commuters.
             </li>
             <li>
               <strong>Airports:</strong>
@@ -237,13 +205,11 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
               with modern institutional security standards.
             </li>
             <li>
-              <strong>Stadiums & Sports Arenas :</strong> From IPL cricket
-              matches to football tournaments, stadiums in India attract
-              tens of thousands of fans. Flap barriers and turnstiles help
-              control entry gates, validate tickets, and prevent
-              unauthorized access. They ensure smooth crowd movement, safe
-              entry and exit, and minimize chaos during large sporting or
-              entertainment events.
+              <strong>Stadiums & Sports Arenas:</strong> Large sporting and
+              entertainment events attract tens of thousands of fans. Flap
+              barriers and turnstiles help control entry gates, validate
+              tickets, and prevent unauthorised access. They ensure smooth
+              crowd movement and safe entry and exit.
             </li>
             <li>
               <strong>Corporate Offices & IT Parks :</strong> Large
@@ -255,11 +221,10 @@ export default function CrowdManagementSolutionsTurnstileGatesFlapBarriers() {
             </li>
             <li>
               <strong>Shopping Malls & Events:</strong> Shopping malls,
-              exhibitions, and cultural events in India face heavy visitor
-              rush during weekends and festive sales. Flap barriers regulate
-              visitor flow, reduce security risks, and prevent overcrowding.
-              This ensures a safe, enjoyable experience for customers and
-              event attendees.
+              exhibitions, and cultural events face heavy visitor rush during
+              weekends and peak periods. Flap barriers regulate visitor flow,
+              reduce security risks, and prevent overcrowding. This ensures
+              a safe, enjoyable experience for customers and event attendees.
             </li>
           </ul>
         </SolutionCard>

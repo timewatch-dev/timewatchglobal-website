@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Under Vehicle Surveillance System (UVSS) in India | TimeWatch Infocom",
+  title: "Under Vehicle Surveillance System TW3300 | UVSS Security | TimeWatch",
   description:
-    "Secure your premises with TW3300 UVSS by TimeWatch. High-resolution under-vehicle scanning, ALPR integration, and real-time monitoring for airports, metro, government buildings, and events.",
+    "Secure your premises with TW3300 UVSS. High-resolution under-vehicle scanning, ALPR integration, and real-time monitoring for airports, government buildings, and events.",
   alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/under-vehicle-surveillance-system-uvss-tw3300",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/under-vehicle-surveillance-system-uvss-tw3300",
+  },
+  openGraph: {
+    title: "Under Vehicle Surveillance System TW3300 | UVSS Security | TimeWatch",
+    description:
+      "Secure your premises with TW3300 UVSS. High-resolution under-vehicle scanning, ALPR integration, and real-time monitoring for airports, government buildings, and events.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/under-vehicle-surveillance-system-uvss-tw3300",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/UVSS.png",
+        width: 1200,
+        height: 630,
+        alt: "Under Vehicle Surveillance System TW3300 | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -68,7 +84,7 @@ export default function WalkThroughMetalDetectorTWND800() {
     {
       question: "Does TW3300 work in outdoor conditions?",
       answer:
-        "Yes, the IP68-rated weatherproof design ensures it works in rain, dust, fog, and extreme Indian climates.",
+        "Yes, the IP68-rated weatherproof design ensures it works in rain, dust, fog, and extreme outdoor conditions.",
     },
     {
       question: "Can TW3300 be integrated with license plate recognition?",
@@ -81,59 +97,21 @@ export default function WalkThroughMetalDetectorTWND800() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is an Under Vehicle Surveillance System (UVSS)?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "An Under Vehicle Surveillance System (UVSS) is a security solution that scans and captures high-resolution images of a vehicle’s underside to detect threats, contraband, or illegal modifications. The TimeWatch TW3300 UVSS provides real-time imaging with advanced CCD technology for faster and more accurate inspections.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Where can TW3300 UVSS be used?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The TW3300 UVSS is ideal for government buildings, airports, metro and railway stations, stadiums, customs checkpoints, corporate campuses, and large event venues across India, the Middle East, and global markets.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does TW3300 improve security compared to manual inspection?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "TW3300 delivers high-resolution, real-time imaging that is faster, more accurate, and more reliable than manual inspection mirrors. It helps security personnel detect hidden threats, contraband, or modifications without slowing down vehicle entry.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does TW3300 work in outdoor conditions?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. TW3300 is IP68-rated, weatherproof, and dustproof, making it suitable for harsh outdoor conditions including rain, fog, and extreme temperatures often seen across India and the Middle East.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can TW3300 be integrated with license plate recognition?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the TW3300 supports optional ALPR (Automatic License Plate Recognition) integration, enabling seamless vehicle identity verification and storage of inspection records for audits or compliance.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/UVSS.png"
@@ -161,8 +139,7 @@ export default function WalkThroughMetalDetectorTWND800() {
           <p>
             This makes TW3300 a preferred solution for government buildings,
             metro and railway stations, airports, border checkpoints,
-            customs, large event venues, and corporate facilities across
-            India, UAE, and other global markets.
+            customs, large event venues, and corporate facilities at various locations worldwide.
           </p>
         </SolutionCard>
 
@@ -182,7 +159,7 @@ export default function WalkThroughMetalDetectorTWND800() {
             <li>
               <strong>Weatherproof Design (IP68)</strong> - Rugged,
               waterproof, and dustproof, ideal for outdoor installations in
-              extreme Indian climates.
+              harsh outdoor conditions.
             </li>
             <li>
               <strong>Advanced Lighting</strong> - Equipped with LED

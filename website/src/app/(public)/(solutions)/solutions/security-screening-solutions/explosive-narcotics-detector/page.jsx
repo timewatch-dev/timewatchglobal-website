@@ -2,16 +2,32 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
   title:
-    "TW-NE200 Explosive & Narcotics Detector | Portable Trace & Vapour Scanner | TimeWatch Infocom",
+    "TW-NE200 Explosive & Narcotics Detector | Portable Trace Scanner | TimeWatch",
   description:
-    "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight, it delivers results within 3 seconds for airports, customs, and border security.",
+    "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight. Delivers results within 3 seconds.",
   alternates: {
     canonical:
-      "/solutions/security-screening-solutions/explosive-narcotics-detector",
+      "https://www.timewatchglobal.com/solutions/security-screening-solutions/explosive-narcotics-detector",
+  },
+  openGraph: {
+    title: "TW-NE200 Explosive & Narcotics Detector | Portable Trace Scanner | TimeWatch",
+    description:
+      "The TW-NE200 portable detector identifies explosives and narcotics using ion mobility spectrometry. Fast, accurate, and lightweight. Delivers results within 3 seconds.",
+    url: "https://www.timewatchglobal.com/solutions/security-screening-solutions/explosive-narcotics-detector",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/narcotics.jpg",
+        width: 1200,
+        height: 630,
+        alt: "TW-NE200 Explosive & Narcotics Detector | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -80,99 +96,21 @@ export default function ExplosiveNarcoticsDetector() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What substances can TW-NE200 detect?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It detects a wide range of explosives such as TNT, RDX, PETN, C4, and Semtex, as well as narcotics including cocaine, heroin, methamphetamine, cannabis, LSD, and more.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How fast does it provide results?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The TW-NE200 provides results in three seconds or less, making it ideal for high-traffic checkpoints.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is it portable and easy to use?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. The device is compact, lightweight, and designed for simple wipe-based sampling without direct contact with threats.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the accuracy rate of TW-NE200?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The accuracy rate is above 99% with less than 1% false alarms.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can the device store data for records?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. It supports real-time storage of over one million results with retrieval and export options.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How many DFMD models does TimeWatch offer?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "TimeWatch offers 6-zone, 12-zone, and 24-zone door frame metal detectors for different environments like schools, malls, airports, and stadiums.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Are these detectors safe for everyone?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeWatch DFMDs are safe for pregnant women, pacemakers, and electronic devices. They use safe detection methods without harmful radiation.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can sensitivity be adjusted for different places?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, each detection zone can be adjusted from 0 to 100 sensitivity levels, allowing different settings for schools, airports, malls, and high-security areas.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does installation take?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Most TimeWatch DFMD models can be assembled and operational in less than 20 minutes.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do they provide entry data for reporting?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, all TimeWatch DFMDs come with traffic counters that track the number of people passing through and the number of alarms triggered.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/narcotics.jpg"

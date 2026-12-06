@@ -182,7 +182,7 @@ const Footer = () => {
         <div className="border-t border-white mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="text-gray-300">
             <p className="text-gray-300">
-              © 2025 TimeWatch. All rights reserved.
+              © {new Date().getFullYear()} TimeWatch. All rights reserved.
             </p>
             <p>
               Our business does not involve selling on e-commerce platforms.
@@ -198,10 +198,10 @@ const Footer = () => {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label={`Follow TimeWatch on ${name}`}
                   className="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center hover:bg-[#d63438] transition-colors"
-                  title={name}
                 >
-                  <Icon className="w-4 h-4" />
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </a>
               ))}
             </div>

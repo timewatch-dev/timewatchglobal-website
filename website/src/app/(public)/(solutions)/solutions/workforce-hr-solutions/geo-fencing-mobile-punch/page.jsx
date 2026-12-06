@@ -1,16 +1,32 @@
-import Head from "next/head";
 import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
 
 export const metadata = {
-  title: "Geo-Fencing & Mobile Punch Attendance | Location-Verified HRMS | TimeWatch Infocom",
+  title: "Geo-Fencing & Mobile Punch Attendance | Location-Verified HRMS | TimeWatch",
   description:
-    "Enable secure mobile attendance with TimeWatch’s geo-fencing solution. Prevent buddy punching, ensure location-based clock-ins, and boost accountability.",
+    "Enable secure mobile attendance with TimeWatch's geo-fencing solution. Prevent buddy punching, ensure location-based clock-ins, and boost workforce accountability.",
   alternates: {
     canonical:
-      "/solutions/workforce-hr-solutions/geo-fencing-mobile-punch",
+      "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/geo-fencing-mobile-punch",
+  },
+  openGraph: {
+    title: "Geo-Fencing & Mobile Punch Attendance | Location-Verified HRMS | TimeWatch",
+    description:
+      "Enable secure mobile attendance with TimeWatch geo-fencing. Prevent buddy punching, ensure location-based clock-ins, and boost workforce accountability.",
+    url: "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/geo-fencing-mobile-punch",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/geo-fencing-mobile-punch.png",
+        width: 1200,
+        height: 630,
+        alt: "Geo-Fencing & Mobile Punch Attendance | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -52,7 +68,7 @@ export default function GeoFencingMobilePunch() {
     {
       question: "What is geo-fencing in attendance?",
       answer:
-        "Geo-fencing creates a virtual boundary so employees can only mark attendance inside authorized zones.",
+        "Geo-fencing creates a virtual boundary so employees can only mark attendance inside authorised zones.",
     },
     {
       question: "How does mobile punch improve security?",
@@ -60,7 +76,7 @@ export default function GeoFencingMobilePunch() {
         "With geo-fencing, mobile punch ensures employees clock in only from the worksite, preventing false or remote check-ins.",
     },
     {
-      question: "Can managers customize zones?",
+      question: "Can managers customise zones?",
       answer:
         "Yes, zones can be defined per project, site, or employee for precise control.",
     },
@@ -79,78 +95,32 @@ export default function GeoFencingMobilePunch() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is geo-fencing in attendance?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Geo-fencing creates a virtual boundary so employees can only mark attendance inside authorized zones.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does mobile punch improve security?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "With geo-fencing, mobile punch ensures employees clock in only from the worksite, preventing false or remote check-ins.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can managers customize zones?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, zones can be defined per project, site, or employee for precise control.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does this reduce time theft and buddy punching?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Since attendance requires physical presence inside the geofence, false entries are eliminated.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the data secure?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, all GPS and punch data are encrypted and securely stored, ensuring compliance and privacy.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
-      <Head>
-        <title>
-          Geo-Fencing & Mobile Punch Attendance | Location-Verified HRMS
-        </title>
-        <meta
-          name="description"
-          content="Enable secure mobile attendance with TimeWatch’s geo-fencing solution. Prevent buddy punching, ensure location-based clock-ins, and boost accountability."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
+      />
 
       <SolutionShell
         heroSrc="/images/solutions/geo-fencing-mobile-punch.png"
-        heroAlt="Consulting Hero"
+        heroAlt="Geo-Fencing Mobile Punch Attendance Solution"
         title="Geo-Fencing & Mobile Punch Attendance Solution | TimeWatch"
-        intro="Geo-fencing is an advanced technology that utilizes GPS to establish virtual boundaries around designated areas such as offices, worksites, or restricted zones. This ensures that employees can only punch in for attendance when they are physically present within these specified locations. If an employee attempts to mark attendance outside the defined zone, they will receive a notification, preventing unauthorized or false check-ins."
+        intro="Geo-fencing is an advanced technology that utilises GPS to establish virtual boundaries around designated areas such as offices, worksites, or restricted zones. This ensures that employees can only punch in for attendance when they are physically present within these specified locations. If an employee attempts to mark attendance outside the defined zone, they will receive a notification, preventing unauthorised or false check-ins."
         related={relatedPages}
       >
         <SolutionCard>
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/for-geo-fencing.jpg"
-              alt="Consulting Hero"
+              alt="Geo-Fencing Mobile Punch Attendance"
               fill
               sizes="100"
               className="object-cover"
@@ -159,23 +129,23 @@ export default function GeoFencingMobilePunch() {
 
           <h2>What is Geo-Fencing?</h2>
           <p>
-            Geo-fencing is an advanced technology that utilizes GPS to establish
+            Geo-fencing is an advanced technology that utilises GPS to establish
             virtual boundaries around designated areas such as offices,
             worksites, or restricted zones. This ensures that employees can only
             punch in for attendance when they are physically present within
             these specified locations. If an employee attempts to mark
             attendance outside the defined zone, they will receive a
-            notification, preventing unauthorized or false check-ins.
+            notification, preventing unauthorised or false check-ins.
           </p>
 
           <h3>(1) Businesses use geo-fencing to:</h3>
           <ul>
             <li>
               Ensure employees are present at designated locations before
-              clocking in/out.
+              clocking in or out.
             </li>
             <li>
-              Prevent time theft (“buddy punching” and false attendance logs).
+              Prevent time theft ("buddy punching" and false attendance logs).
             </li>
             <li>
               Improve visibility and accountability for remote, field, and
@@ -184,19 +154,13 @@ export default function GeoFencingMobilePunch() {
           </ul>
 
           <h3>(2) Mobile Punch Solution Explained</h3>
-          {/* <p>
-            <strong>
-              A mobile punch solution lets employees mark attendance directly
-              from their smartphones. With geo-fencing enabled:
-            </strong>
-          </p> */}
           <ul>
             <li>
-              Employees can only punch in/out when physically inside the
-              authorized zone.
+              Employees can only punch in or out when physically inside the
+              authorised zone.
             </li>
             <li>
-              Attempts to punch in/out outside the boundary are blocked or
+              Attempts to punch in or out outside the boundary are blocked or
               flagged for review.
             </li>
             <li>
@@ -204,7 +168,7 @@ export default function GeoFencingMobilePunch() {
               verification for managers.
             </li>
             <li>
-              Customized zones can be defined for individual employees, specific
+              Customised zones can be defined for individual employees, specific
               branches, or any designated locations as needed.
             </li>
           </ul>
@@ -212,7 +176,7 @@ export default function GeoFencingMobilePunch() {
           <h3>(3) Key Features for TimeWatch</h3>
           <ul>
             <li>
-              Automated Attendance: System records clock-in/out only when the
+              Automated Attendance: System records clock-in or out only when the
               employee is within set geofence boundaries.
             </li>
             <li>
@@ -227,7 +191,7 @@ export default function GeoFencingMobilePunch() {
               Real-Time Alerts & Reporting: Mis-punches or attempts to mark
               attendance outside the designated boundaries trigger instant
               notifications, and employees will receive an error if they try to
-              punch in from an unauthorized location.
+              punch in from an unauthorised location.
             </li>
             <li>
               Buddy Punch Prevention: Mobile punch paired with geo-fencing
@@ -279,7 +243,7 @@ export default function GeoFencingMobilePunch() {
 
         <SolutionCard>
           <h2>
-            TimeWatch’s geofencing mobile punch solution dramatically improves
+            TimeWatch's geofencing mobile punch solution dramatically improves
             attendance accuracy
           </h2>
           <ul>
@@ -292,31 +256,30 @@ export default function GeoFencingMobilePunch() {
             </li>
             <li>
               <strong>Eliminates Time Theft and Buddy Punching:</strong> By
-              tying attendance to an employee’s physical presence inside a
-              geofence, the system prevents “buddy punching” (colleagues
-              clocking in for each other) and time theft, which are major
-              sources of error in traditional attendance systems.{" "}
+              tying attendance to an employee's physical presence inside a
+              geofence, the system prevents "buddy punching" and time theft,
+              which are major sources of error in traditional attendance systems.
             </li>
             <li>
-              <strong>Real-Time Data Capture:</strong> TimeWatch’s solution
+              <strong>Real-Time Data Capture:</strong> TimeWatch's solution
               provides managers with live, location-stamped attendance data,
               enabling immediate visibility and faster action on absenteeism or
-              late arrivals.{" "}
+              late arrivals.
             </li>
             <li>
               <strong>Reduces Administrative Burden:</strong> Automatic and
               reliable location-based logs simplify payroll, reduce manual
-              corrections, and enhance workforce management efficiency.{" "}
+              corrections, and enhance workforce management efficiency.
             </li>
             <li>
               <strong>Boosts Accountability:</strong> Knowing that attendance is
               monitored automatically and fairly motivates employees to show up
-              on time, cultivating a culture of responsibility.{" "}
+              on time, cultivating a culture of responsibility.
             </li>
           </ul>
           <p>
             <strong>
-              With these features, Time Watch’s geofencing mobile punch system
+              With these features, TimeWatch's geofencing mobile punch system
               ensures only authentic, on-site attendance is recorded,
               eliminating manual errors, false entries, and time fraud, while
               making data instantly available for reporting, audits, and
@@ -327,7 +290,7 @@ export default function GeoFencingMobilePunch() {
 
         <SolutionCard>
           <h2>
-            Customizing geofence boundaries has a strong positive impact on both
+            Customising geofence boundaries has a strong positive impact on both
             employee accountability and punctuality:
           </h2>
           <ul>
@@ -339,14 +302,13 @@ export default function GeoFencingMobilePunch() {
               acceptable locations and ensures attendance is only marked when
               employees are truly at work. Automated alerts for entering or
               leaving zones reinforce transparency, hold employees responsible
-              for being in the right place, and prevent false location claims.{" "}
+              for being in the right place, and prevent false location claims.
             </li>
             <li>
-              <strong>Reduction of Time Theft:</strong> Customized geofence
+              <strong>Reduction of Time Theft:</strong> Customised geofence
               boundaries make it harder for employees to check in from outside
-              the actual work area; from parking lots or nearby cafes, for
-              example. This reduces buddy punching and time theft, improving the
-              accuracy of attendance and payroll.{" "}
+              the actual work area. This reduces buddy punching and time theft,
+              improving the accuracy of attendance and payroll.
             </li>
             <li>
               <strong>Improved Punctuality:</strong> Employees must arrive
@@ -354,10 +316,10 @@ export default function GeoFencingMobilePunch() {
               considered punctual. Real-time alerts and strict attendance
               triggers keep employees aware of their schedule and location
               requirements, encouraging timely arrival and discouraging late
-              check-ins or off-site attendance.{" "}
+              check-ins or off-site attendance.
             </li>
             <li>
-              <strong>Flexible Application:</strong> Managers can customize
+              <strong>Flexible Application:</strong> Managers can customise
               geofence sizes and locations based on individual employee
               assignments, site layouts, event durations, or specific
               operational requirements. This adaptability makes the system
@@ -376,52 +338,46 @@ export default function GeoFencingMobilePunch() {
 
         <SolutionCard>
           <h2>
-            Geofencing technology has several long-term effects on workforce
-            engagement and efficiency:
+            Long-term effects on workforce engagement and efficiency:
           </h2>
           <ul>
             <li>
               <strong>Enhanced Engagement:</strong> Knowing their attendance and
               work presence are tracked transparently via geofencing can
-              actually increase employees' feeling of fairness and
-              accountability. It fosters a sense of trust in the system,
-              motivating employees to consistently adhere to schedules and
-              expectations, which elevates overall engagement.
+              increase employees' feeling of fairness and accountability. It
+              fosters a sense of trust in the system, motivating employees to
+              consistently adhere to schedules and expectations.
             </li>
             <li>
               <strong>Improved Efficiency:</strong>
               Automated location and attendance tracking eliminates manual
               reporting and reduces errors. Managers spend less time on
-              administrative tasks and more on optimizing team performance and
-              workflow. Over time, this leads to faster processes, fewer delays,
-              and smoother operations.
+              administrative tasks and more on optimising team performance and
+              workflow.
             </li>
             <li>
               <strong>Reduced Time Theft:</strong> Geofencing restricts
-              clock-ins and attendance to actual work sites, eliminating “buddy
-              punching” and time fraud. Over years, this prevents loss of
-              productivity and payroll expenses, producing measurable savings
-              and a more disciplined work culture.{" "}
+              clock-ins and attendance to actual work sites, eliminating "buddy
+              punching" and time fraud. Over time, this prevents loss of
+              productivity and payroll expenses.
             </li>
             <li>
-              <strong>Optimized Resource Use:</strong> With location-based data
+              <strong>Optimised Resource Use:</strong> With location-based data
               and work patterns, companies can fine-tune scheduling, routing,
               and resource allocation. This means fewer wasted hours, better
-              project planning, and more focused daily routines for
-              teams-results reinforced as actual data accumulates over months
-              and years.{" "}
+              project planning, and more focused daily routines for teams.
             </li>
             <li>
               <strong>Positive Accountability:</strong> Real-time alerts and
               historical reports for arrivals, departures, and location
-              exceptions boost accountability. Employees know there’s a fair
+              exceptions boost accountability. Employees know there's a fair
               system verifying their presence, which encourages punctuality and
-              responsibility for their own attendance over the long term.{" "}
+              responsibility over the long term.
             </li>
             <li>
               <strong>Increased Productivity:</strong> Workflow automation,
               accurate shift management, and easy job costing translate to
-              higher workforce productivity that compounds over time.{" "}
+              higher workforce productivity that compounds over time.
             </li>
           </ul>
 
@@ -433,7 +389,7 @@ export default function GeoFencingMobilePunch() {
           <p>
             Overall, the long-term workplace impact of geofencing is sustained
             improvement in both employee engagement and operational efficiency.
-            With continued use, organizations experience reduced fraud, better
+            With continued use, organisations experience reduced fraud, better
             morale, more precise scheduling, and steady gains in productivity
             and business results.
           </p>

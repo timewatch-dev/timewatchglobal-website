@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Gym Management Software in India & Middle East | TimeWatch Infocom",
+  title: "Gym Management Software | Membership, Billing & Attendance | TimeWatch",
   description:
-    "Manage memberships, billing, trainers & attendance with TimeWatch Gym Management Software. Scalable for gyms in India, UAE, and the Middle East.",
+    "Manage memberships, billing, trainers, and attendance with TimeWatch Gym Management Software. Cloud-based and scalable for fitness centres of all sizes.",
   alternates: {
     canonical:
-      "/solutions/facility-membership-management/gym-management-solution",
+      "https://www.timewatchglobal.com/solutions/facility-membership-management/gym-management-solution",
+  },
+  openGraph: {
+    title: "Gym Management Software | Membership, Billing & Attendance | TimeWatch",
+    description:
+      "Manage memberships, billing, trainers, and attendance with TimeWatch Gym Management Software. Cloud-based and scalable for fitness centres of all sizes.",
+    url: "https://www.timewatchglobal.com/solutions/facility-membership-management/gym-management-solution",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/Gym-Management-Solution.png",
+        width: 1200,
+        height: 630,
+        alt: "Gym Management Software | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -62,7 +78,7 @@ export default function GymManagementSolution() {
     {
       question: "Can I manage multiple branches with this software?",
       answer:
-        "Yes, you can manage multiple gyms across India and the Middle East from a single dashboard.",
+        "Yes, you can manage multiple gyms from a single dashboard.",
     },
     {
       question: "Is the software mobile-friendly?",
@@ -72,7 +88,7 @@ export default function GymManagementSolution() {
     {
       question: "Is this solution suitable for small gyms?",
       answer:
-        "Of course. It is scalable for small gyms in Tier-2 Indian cities and robust enough for large fitness chains.",
+        "Of course. It is scalable for small gyms and robust enough for large fitness chains.",
     },
   ];
 
@@ -80,59 +96,21 @@ export default function GymManagementSolution() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Can members mark attendance using biometrics?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, members can check in using face recognition, fingerprint, or QR code, ensuring security and accuracy.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does the software handle billing and renewals?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. Membership billing, invoicing, and renewal reminders are automated, reducing manual errors.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I manage multiple branches with this software?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, you can manage multiple gyms across India and the Middle East from a single dashboard.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the software mobile-friendly?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the system is cloud-based and works on mobile devices, allowing access anytime, anywhere.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is this solution suitable for small gyms?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Of course. It is scalable for small gyms in Tier-2 Indian cities and robust enough for large fitness chains.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/Gym-Management-Solution.png"
@@ -154,7 +132,7 @@ export default function GymManagementSolution() {
           </SolutionMedia>
 
           <h2>
-            Gym Management Solution | TimeWatch India
+            Gym Management Solution
           </h2>
 
           <p>
@@ -167,13 +145,9 @@ export default function GymManagementSolution() {
           </p>
 
           <p>
-            Whether you run a{" "}
-            <strong>local gym in Delhi, Mumbai, or Bengaluru</strong>, or a{" "}
-            <strong>
-              multi-branch fitness chain in Dubai, Abu Dhabi, or Doha
-            </strong>
-            , our solution helps you streamline operations, boost
-            efficiency, and improve member satisfaction.
+            Whether you run a local gym or a multi-branch fitness chain, our
+            solution helps you streamline operations, boost efficiency, and
+            improve member satisfaction.
           </p>
         </SolutionCard>
 
@@ -199,9 +173,8 @@ export default function GymManagementSolution() {
             </li>
             <li>
               <strong>Multi-Branch Management</strong>- Manage multiple gyms
-              across different cities (like Delhi, Pune, Dubai, Doha) from
-              one centralized dashboard, ensuring smooth operations across
-              all locations.
+              from one centralised dashboard, ensuring smooth operations
+              across all locations.
             </li>
             <li>
               <strong>Custom Access Permissions</strong>- Assign role-based
@@ -238,13 +211,12 @@ export default function GymManagementSolution() {
             <li>
               <strong>Increase Revenue Transparency</strong>- With automated
               billing, accurate reports, and real-time dashboards, gym
-              owners in <strong>Mumbai, Bengaluru, or Dubai</strong> can
-              track cash flow with complete clarity.
+              owners can track cash flow with complete clarity.
             </li>
             <li>
-              <strong>Mumbai, Bengaluru, or Dubai</strong>- Whether you run
-              a small gym in Lucknow or a large chain across the UAE or
-              Saudi Arabia, TimeWatch software adapts to your business size.
+              <strong>Scalable for Any Size</strong>- Whether you run a
+              small gym or a large fitness chain, TimeWatch software adapts
+              to your business size.
             </li>
           </ul>
         </SolutionCard>
@@ -261,8 +233,8 @@ export default function GymManagementSolution() {
               schedules, trainer availability, and recurring memberships.
             </li>
             <li>
-              <strong>Large Fitness Chains </strong>- Control multiple
-              branches across India and the Gulf under one system.
+              <strong>Large Fitness Chains</strong>- Control multiple
+              branches under one centralised system.
             </li>
             <li>
               <strong>Corporate Fitness Programs</strong>- Track employee
@@ -279,32 +251,28 @@ export default function GymManagementSolution() {
           </strong> */}
           <ul>
             <li>
-              <strong>Biometric Integration </strong>- Not just card-based.
-              We offer face, fingerprint, and QR check-ins-perfect for gyms
-              in India and touchless preferences in the Gulf.
+              <strong>Biometric Integration</strong>- Not just card-based.
+              We offer face, fingerprint, and QR check-ins for secure,
+              touchless member access.
             </li>
             <li>
-              <strong>Yoga & Wellness Centers</strong>- Manage class
-              schedules, trainer availability, and recurring memberships.
+              <strong>Centralised Multi-Branch Control</strong>- Manage all
+              branches from one dashboard, with real-time visibility across
+              locations.
             </li>
             <li>
-              <strong>Centralized Multi-Branch Control </strong>- Manage
-              branches in Delhi, Mumbai, Bengaluru, Dubai, Abu Dhabi, or
-              Doha from one dashboard.
-            </li>
-            <li>
-              <strong>Automated Billing & Renewals </strong>- Generate
-              invoices, send reminders, and accept UPI/card payments
+              <strong>Automated Billing & Renewals</strong>- Generate
+              invoices, send reminders, and accept card payments
               automatically.
             </li>
             <li>
-              <strong>Member-Centric Features </strong>- Class bookings,
+              <strong>Member-Centric Features</strong>- Class bookings,
               session tracking, and real-time notifications keep members
               engaged.
             </li>
             <li>
-              <strong>Affordable & Scalable </strong>- Flexible pricing for
-              small gyms and powerful features for franchises.
+              <strong>Scalable Architecture</strong>- Adaptable for small
+              independent gyms and large fitness franchises alike.
             </li>
           </ul>
         </SolutionCard>

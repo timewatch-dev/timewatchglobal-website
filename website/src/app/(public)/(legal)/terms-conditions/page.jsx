@@ -17,7 +17,7 @@ import {
 export const metadata = {
   title: "Terms & Conditions | TimeWatch",
   description: "Terms and conditions for using the TimeWatch website and services.",
-  alternates: { canonical: "/terms-conditions" },
+  alternates: { canonical: "https://www.timewatchglobal.com/terms-conditions" },
 };
 
 const termAndCondition = () => {

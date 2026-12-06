@@ -17,7 +17,7 @@ import {
 export const metadata = {
   title: "Privacy Policy | TimeWatch",
   description: "How TimeWatch collects, uses and protects personal data on timewatchglobal.com.",
-  alternates: { canonical: "/privacy-policy" },
+  alternates: { canonical: "https://www.timewatchglobal.com/privacy-policy" },
 };
 
 const PrivacyPolicy = () => {

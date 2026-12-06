@@ -2,16 +2,32 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
   title:
-    "Door Frame Metal Detector in India & UAE | Multi-Zone DFMD | TimeWatch Infocom",
+    "Door Frame Metal Detector | Multi-Zone DFMD Security | TimeWatch",
   description:
-    "Discover TimeWatch Door Frame Metal Detectors with 6, 12, and 24-zone detection. Perfect for airports, metros, stadiums, schools, malls, and corporate offices across India, the UAE, and the GCC.",
+    "TimeWatch Door Frame Metal Detectors with 6, 12, and 24-zone detection. Suitable for airports, metro stations, stadiums, schools, malls, and corporate offices.",
   alternates: {
     canonical:
-      "/solutions/security-screening-solutions/dfmd-door-frame-metal-detectors",
+      "https://www.timewatchglobal.com/solutions/security-screening-solutions/dfmd-door-frame-metal-detectors",
+  },
+  openGraph: {
+    title: "Door Frame Metal Detector | Multi-Zone DFMD Security | TimeWatch",
+    description:
+      "TimeWatch Door Frame Metal Detectors with 6, 12, and 24-zone detection. Suitable for airports, metro stations, stadiums, schools, malls, and corporate offices.",
+    url: "https://www.timewatchglobal.com/solutions/security-screening-solutions/dfmd-door-frame-metal-detectors",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/dfmd.png",
+        width: 1200,
+        height: 630,
+        alt: "Door Frame Metal Detector | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -81,64 +97,26 @@ export default function DfmdDoorFrameMetalDetectors() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How many DFMD models does TimeWatch offer?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "TimeWatch offers 6-zone, 12-zone, and 24-zone door frame metal detectors for different environments like schools, malls, airports, and stadiums.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Are these detectors safe for everyone?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeWatch DFMDs are safe for pregnant women, pacemakers, and electronic devices. They use safe detection methods without harmful radiation.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can sensitivity be adjusted for different places?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, each detection zone can be adjusted from 0 to 100 sensitivity levels, allowing different settings for schools, airports, malls, and high-security areas.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does installation take?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Most TimeWatch DFMD models can be assembled and operational in less than 20 minutes.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do they provide entry data for reporting?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, all TimeWatch DFMDs come with traffic counters that track the number of people passing through and the number of alarms triggered.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/dfmd.png"
         heroAlt="Consulting Hero"
-        title="Door Frame Metal Detector | TimeWatch India"
+        title="Door Frame Metal Detector"
         intro="In today’s world, managing security at busy entry points like airports, metro stations, stadiums, schools, and corporate offices is a growing challenge. TimeWatch brings a reliable, accurate, and easy-to-use solution with its Door Frame Metal Detectors (DFMDs)."
         related={relatedPages}
       >
@@ -173,9 +151,7 @@ export default function DfmdDoorFrameMetalDetectors() {
           </p>
 
           <p>
-            Whether you’re in Delhi, Mumbai, Bengaluru, Hyderabad, Dubai,
-            Doha, or Riyadh, our DFMDs are trusted for seamless entry
-            control in both public and private spaces.
+            Our DFMDs are trusted for seamless entry control in both public and private spaces worldwide.
           </p>
         </SolutionCard>
 
@@ -204,11 +180,10 @@ export default function DfmdDoorFrameMetalDetectors() {
             </li>
           </ul>
           <p>
-            Every zone’s sensitivity can be customized. For example,
-            airports in Mumbai or Dubai can set a high sensitivity level to
-            detect even small knives, while a school in Lucknow or Chennai
-            may choose a moderate level to avoid unnecessary alarms from
-            coins or belt buckles.
+            Every zone’s sensitivity can be customized. For example, airports
+            can set a high sensitivity level to detect even small knives,
+            while a school may choose a moderate level to avoid unnecessary
+            alarms from coins or belt buckles.
           </p>
 
           <h3>(2) Rapid Setup & Easy Operation</h3>
@@ -241,24 +216,16 @@ export default function DfmdDoorFrameMetalDetectors() {
           <h3>(6) Real-World Applications</h3>
           <ul>
             <li>
-              Airports & Metro Stations (Delhi, Bengaluru, Dubai, Doha):
-              Manage thousands of passengers daily with accurate screening,
-              reducing delays while improving safety.
+              Airports & Metro Stations: Manage thousands of passengers daily with accurate screening, reducing delays while improving safety.
             </li>
             <li>
-              Stadiums & Sports Arenas (Cricket, Football, Kabaddi): Prevent
-              entry of prohibited items during high-footfall events while
-              ensuring crowd safety.
+              Stadiums & Sports Arenas: Prevent entry of prohibited items during high-footfall events while ensuring crowd safety.
             </li>
             <li>
-              Schools, Colleges & Universities (India’s Tier-1 & Tier-2
-              cities): Create a safer learning environment by keeping
-              unauthorized objects out.
+              Schools, Colleges, and Universities: Create a safer learning environment by keeping unauthorised objects out.
             </li>
             <li>
-              Corporate Offices & IT Parks (Gurgaon, Pune, Hyderabad):
-              Secure restricted zones like server rooms, R&D labs, or HR
-              cabins.
+              Corporate Offices and IT Parks: Secure restricted zones like server rooms, R&D labs, or HR areas.
             </li>
             <li>
               Shopping Malls & Public Events: Manage festival rushes, sales,
@@ -277,9 +244,7 @@ export default function DfmdDoorFrameMetalDetectors() {
             <li>Adjustable sensitivity for accurate results</li>
             <li>Quick installation and easy operation</li>
             <li>Real-time counters for audits and planning</li>
-            <li>
-              Trusted across India, UAE, Saudi Arabia, Oman, and Qatar
-            </li>
+            <li>Trusted by security professionals across various sectors</li>
             <li>Backed by TimeWatch’s after-sales support and training</li>
           </ul>
         </SolutionCard>

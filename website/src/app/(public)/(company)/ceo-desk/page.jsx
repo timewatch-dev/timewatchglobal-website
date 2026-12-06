@@ -25,7 +25,7 @@ export const metadata = {
   description:
     "At TimeWatch, our mission is to simplify security through innovation - powered by technology and built on trust. We are committed to developing intelligent, efficient, and reliable solutions that redefine how organizations protect, manage, and connect",
      alternates: {
-    canonical: "/ceo-desk",
+    canonical: "https://www.timewatchglobal.com/ceo-desk",
   },
 };
 
@@ -97,7 +97,7 @@ const CEODesk = () => {
               <p className="text-gray-600 leading-relaxed">
                 It is an honor to address you as the CEO of TimeWatch. Since our
                 founding in <span className="font-bold text-primary">2015</span>
-                , TimeWatch Infocom has grown into a leading manufacturer and
+                , TimeWatch Infocom has grown into a manufacturer and
                 solutions provider in Security, Workforce Management, and HR
                 Automation.
               </p>

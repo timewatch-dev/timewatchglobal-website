@@ -17,7 +17,7 @@ import {
 export const metadata = {
   title: "Disclaimer | TimeWatch",
   description: "Legal disclaimer for the TimeWatch website.",
-  alternates: { canonical: "/disclaimer" },
+  alternates: { canonical: "https://www.timewatchglobal.com/disclaimer" },
 };
 
 const disclaimerPage = () => {

@@ -1,16 +1,12 @@
 import React from "react";
 import { Users, Award, Globe, TrendingUp, Shield, CheckCircle } from "lucide-react";
+import Image from "next/image";
 
 export const metadata = {
   title: "Our Clients | TimeWatch",
   description: "TimeWatch is trusted by 1,500+ enterprises with 10,000+ installations across 10+ countries.",
-  alternates: { canonical: "/clients" },
+  alternates: { canonical: "https://www.timewatchglobal.com/clients" },
 };
-
-// Note: In Next.js, replace this with: import Image from "next/image";
-const Image = ({ src, alt, className, width, height }) => (
-  <img src={src} alt={alt} className={className} width={width} height={height} />
-);
 
 const ClientsPage = () => {
   // Generate array of 60 client images
@@ -95,7 +91,7 @@ const ClientsPage = () => {
             Join Our Growing Family
           </h2>
           <p className="text-xl text-gray-600 mb-8">
-            Experience world-class biometric and security solutions trusted by thousands of organizations
+            Biometric and security solutions trusted by thousands of organisations
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button className="bg-red-500 text-white px-8 py-4 rounded-lg font-semibold hover:bg-red-600 transition-colors shadow-lg hover:shadow-xl">

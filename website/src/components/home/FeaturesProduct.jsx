@@ -39,7 +39,7 @@ const FeaturesProduct = ({ publishedProducts }) => {
             // variants={childVariant}
           >
             <span className="h-0.5 w-10 bg-primary"></span>
-            <span className="text-primary font-semibold">Best Products</span>
+            <span className="text-primary font-semibold">Our Products</span>
             <span className="h-0.5 w-10 bg-primary"></span>
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-secondary mb-2"
@@ -69,15 +69,8 @@ const FeaturesProduct = ({ publishedProducts }) => {
                 <ProductCard
                   key={item?._id}
                   name={item?.productName || "Product Title"}
-                  price="129.99"
-                  originalPrice="199.99"
                   image={item?.productImage}
-                  rating={4.5}
-                  reviewCount={128}
-                  badge="Best Seller"
-                  description={
-                    item?.description || "Product description goes here."
-                  }
+                  description={item?.description}
                   categoryName={item?.categoryName || "Category"}
                   subCategoryName={item?.subCategoryName || "Subcategory"}
                 />

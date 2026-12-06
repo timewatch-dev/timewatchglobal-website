@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Field Staff Tracking & Verified Attendance | Mobile GPS Attendance | TimeWatch Infocom",
+  title: "Field Staff Tracking & Verified Attendance | Mobile GPS Attendance | TimeWatch",
   description:
-    "Track your field staff in real time with TimeWatch. GPS-based live tracking, task verification with photos, and automated reports for payroll & compliance.",
+    "Track your field staff in real time with TimeWatch. GPS-based live tracking, task verification with photos, and automated reports for payroll and compliance.",
   alternates: {
     canonical:
-      "/solutions/workforce-hr-solutions/field-staff-tracking-solution",
+      "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/field-staff-tracking-solution",
+  },
+  openGraph: {
+    title: "Field Staff Tracking & Verified Attendance | Mobile GPS Attendance | TimeWatch",
+    description:
+      "Track field staff in real time with TimeWatch. GPS-based live tracking, task verification with photos, and automated reports for payroll and compliance.",
+    url: "https://www.timewatchglobal.com/solutions/workforce-hr-solutions/field-staff-tracking-solution",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/Field-Staff-Tracking.png",
+        width: 1200,
+        height: 630,
+        alt: "Field Staff Tracking Solution | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -48,54 +64,6 @@ const relatedPages = [
 ];
 
 export default function ConsultingLandingPage() {
-  // ✅ FAQ Schema JSON-LD
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "How does live field staff tracking work?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Live tracking uses GPS to share real-time staff location updates at set intervals, visible to managers on the dashboard.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I track task completion along with attendance?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, every site check-in is verified with GPS, timestamp, and photo, ensuring tasks are completed at the right place and time.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How does this improve payroll accuracy?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Verified attendance and task logs reduce payroll errors, ensuring accurate payouts and compliance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is this solution useful for delivery, sales, or inspection teams?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. It is designed for distributed teams like sales, logistics, delivery, and service staff.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can reports be generated automatically?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, monthly attendance & task completion reports can be downloaded in Excel or PDF.",
-        },
-      },
-    ],
-  };
-
   const faqs = [
     {
       question: "How does live field staff tracking work?",
@@ -116,44 +84,44 @@ export default function ConsultingLandingPage() {
       question:
         "Is this solution useful for delivery, sales, or inspection teams?",
       answer:
-        "Absolutely. It is designed for distributed teams like sales, logistics, delivery, and service staff.",
+        "Yes. It is designed for distributed teams like sales, logistics, delivery, and service staff.",
     },
     {
       question: "Can reports be generated automatically?",
       answer:
-        "Yes, monthly attendance & task completion reports can be downloaded in Excel or PDF.",
+        "Yes, monthly attendance and task completion reports can be downloaded in Excel or PDF.",
     },
   ];
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
+  };
+
   return (
     <>
-      {/* ✅ Meta SEO + FAQ Schema */}
-      <Head>
-        <title>
-          Field Staff Tracking & Verified Attendance | Mobile GPS Attendance
-        </title>
-        <meta
-          name="description"
-          content="Track your field staff in real time with TimeWatch. GPS-based live tracking, task verification with photos, and automated reports for payroll & compliance."
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
 
       <SolutionShell
         heroSrc="/images/solutions/Field-Staff-Tracking.png"
-        heroAlt="Consulting Hero"
+        heroAlt="Field Staff Tracking and Verified Attendance Solution"
         title="Field Staff Tracking & Verified Attendance Solution | TimeWatch"
-        intro="Live tracking empowers managers to monitor the exact location of field staff in real time, creating greater transparency and oversight for distributed teams. This feature is especially valuable for businesses with employees working outside the office-such as sales representatives, service technicians, delivery personnel, or property inspectors."
+        intro="Live tracking empowers managers to monitor the exact location of field staff in real time, creating greater transparency and oversight for distributed teams. This feature is especially valuable for businesses with employees working outside the office, such as sales representatives, service technicians, delivery personnel, or property inspectors."
         related={relatedPages}
       >
         <SolutionCard>
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/live-tracking.jpg"
-              alt="Consulting Hero"
+              alt="Field Staff Live Tracking"
               fill
               sizes="100"
               className="object-cover"
@@ -164,22 +132,22 @@ export default function ConsultingLandingPage() {
 
           <ul>
             <li>
-              <strong>How It Works:</strong>Once an employee logs into the
+              <strong>How It Works:</strong> Once an employee logs into the
               mobile app and grants location permission, their device begins
               sharing location data with the management dashboard
               automatically. This happens at set intervals, like every 10 or
               25 minutes, ensuring managers receive timely updates on each
-              staff member’s whereabouts throughout the workday.
+              staff member's whereabouts throughout the workday.
             </li>
             <li>
-              <strong>Real-Life Example:</strong>Imagine a logistics company
+              <strong>Real-Life Example:</strong> Imagine a logistics company
               with several delivery drivers responsible for different routes
-              across the city. With live tracking enabled, dispatch managers
+              across a city. With live tracking enabled, dispatch managers
               can view each driver's location on a map at any given moment.
               If a high-priority delivery request comes in, the manager
               immediately knows which driver is nearby and can assign the
               task efficiently. This reduces delays, improves service
-              response, and optimizes delivery routes-ultimately benefiting
+              response, and optimises delivery routes, ultimately benefiting
               both company performance and customer satisfaction.
             </li>
           </ul>
@@ -194,7 +162,7 @@ export default function ConsultingLandingPage() {
               employee workflow.
             </li>
             <li>
-              Customizable Intervals: Managers can set the frequency of
+              Customisable Intervals: Managers can set the frequency of
               location updates (e.g., every 10, 15, or 25 minutes) based on
               operational needs.
             </li>
@@ -209,7 +177,7 @@ export default function ConsultingLandingPage() {
               productivity.
             </li>
             <li>
-              Accountability: Deters time theft and unauthorized breaks,
+              Accountability: Deters time theft and unauthorised breaks,
               fostering a culture of trust and responsibility among field
               workers.
             </li>
@@ -219,11 +187,6 @@ export default function ConsultingLandingPage() {
               planning.
             </li>
           </ul>
-          <p>
-            Historical Location Data: Stores route history and site visits
-            for future analysis, dispute resolution, and operational
-            planning.
-          </p>
         </SolutionCard>
 
         <SolutionCard>
@@ -232,15 +195,13 @@ export default function ConsultingLandingPage() {
           </h2>
           <p>
             <strong>
-              Imagine a logistics company with several delivery drivers
-              responsible for different routes across the city. With live
-              tracking enabled, dispatch managers can view each driver's
-              location on a map at any given moment. If a high-priority
-              delivery request comes in, the manager immediately knows which
-              driver is nearby and can assign the task efficiently. This
-              reduces delays, improves service response, and optimizes
-              delivery routes-ultimately benefiting both company performance
-              and customer satisfaction.
+              Managers assign specific tasks or site visits to their field
+              employees through a centralised platform. When the employee
+              arrives at each designated location, they use the mobile
+              application to mark their attendance. This attendance punch is
+              verified with three key data points: the exact GPS location,
+              the time of check-in, and a photo taken on-site as proof of
+              presence.
             </strong>
           </p>
         </SolutionCard>
@@ -248,27 +209,25 @@ export default function ConsultingLandingPage() {
         <SolutionCard>
           <h3>(1) How It Works:</h3>
           <p>
-            Managers assign specific tasks or site visits-such as visiting
-            locations A, B, and C-to their field employees through a
-            centralized platform. When the employee arrives at each
-            designated location, they use the mobile application to mark
-            their attendance. This attendance punch is verified with three
-            key data points: the exact GPS location, the time of check-in,
-            and a photo taken onsite as proof of presence.
+            Managers assign specific tasks or site visits to their field
+            employees through a centralised platform. When the employee arrives
+            at each designated location, they use the mobile application to
+            mark their attendance. This attendance punch is verified with three
+            key data points: the exact GPS location, the time of check-in, and
+            a photo taken on-site as proof of presence.
           </p>
         </SolutionCard>
 
         <SolutionCard>
           <h3>(2) Real-Life Scenario:</h3>
           <p>
-            Imagine a property inspection company that requires its
-            inspectors to visit multiple client sites each day. Upon
-            reaching each site (for example, Location A, B, and C), the
-            inspector opens the mobile app and punches in. The app
+            Imagine a property inspection company that requires its inspectors
+            to visit multiple client sites each day. Upon reaching each site,
+            the inspector opens the mobile app and punches in. The app
             automatically captures the precise location via GPS, logs the
             timestamp, and prompts the inspector to take a photo of the
             property or work completed. This process ensures that the
-            attendance record accurately confirms the inspector’s visit and
+            attendance record accurately confirms the inspector's visit and
             presence.
           </p>
         </SolutionCard>
@@ -279,8 +238,8 @@ export default function ConsultingLandingPage() {
             <li>
               Accurate Location and Time Tracking: Each attendance mark is
               tied to exact GPS coordinates and an accurate timestamp to
-              prevent any possibility of false check-ins from unauthorized
-              locations
+              prevent any possibility of false check-ins from unauthorised
+              locations.
             </li>
             <li>
               Photo Authentication: Capturing a photo during punch-in adds
@@ -296,28 +255,27 @@ export default function ConsultingLandingPage() {
               Comprehensive Monthly Reports: At month-end, detailed and
               easy-to-understand reports provide insights into attendance
               patterns, task completion rates, total hours worked, and
-              locations visited. These reports include automated
-              calculations that simplify payroll processing and performance
-              assessment.
+              locations visited. These reports include automated calculations
+              that simplify payroll processing and performance assessment.
             </li>
             <li>
               Improved Workforce Productivity: With clear evidence of task
-              completion and attendance, organizations can identify
-              productivity trends, optimize field operations, and address
+              completion and attendance, organisations can identify
+              productivity trends, optimise field operations, and address
               any inefficiencies promptly.
             </li>
             <li>
               Streamlined Payroll and Compliance: Verified attendance and
               work reports reduce payroll errors and ensure compliance with
-              labor regulations, enhancing organizational transparency.
+              labour regulations, enhancing organisational transparency.
             </li>
           </ul>
           <p>
             By integrating precise location tracking, task management, and
-            photographic evidence, this feature revolutionizes how
-            businesses manage their dispersed field workforce-driving
-            accountability, improving operational efficiency, and enabling
-            data-driven decision-making.
+            photographic evidence, this feature revolutionises how businesses
+            manage their dispersed field workforce, driving accountability,
+            improving operational efficiency, and enabling data-driven
+            decision-making.
           </p>
         </SolutionCard>
 

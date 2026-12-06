@@ -13,10 +13,19 @@ import ContactForm from "@/components/ContactForm";
 import HomePageForm from "@/components/HomePageForm";
 
 export const metadata = {
-  title: "Contact Us | TimeWatch Infocom",
+  title: "Contact Us | TimeWatch",
   description:
-    "Get in touch with TimeWatch Infocom for product inquiries, support, or partnership opportunities. We're here to help with secure and smart tech solutions.",
-  alternates: { canonical: "/contact" },
+    "Get in touch with TimeWatch for product enquiries, support, or partnership opportunities. We are here to help with secure and smart technology solutions.",
+  alternates: { canonical: "https://www.timewatchglobal.com/contact" },
+  openGraph: {
+    title: "Contact Us | TimeWatch",
+    description:
+      "Get in touch with TimeWatch for product enquiries, support, or partnership opportunities.",
+    url: "https://www.timewatchglobal.com/contact",
+    siteName: "TimeWatch",
+    locale: "en_GB",
+    type: "website",
+  },
 };
 
 const Globaladdresses = [

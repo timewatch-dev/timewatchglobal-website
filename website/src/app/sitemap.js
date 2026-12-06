@@ -25,6 +25,7 @@ export default async function sitemap() {
     "products",
     "downloads",
     "solutions",
+    "flap-barrier-gate",
   ];
 
   const staticUrls = staticPages.map((page) => ({
@@ -34,9 +35,36 @@ export default async function sitemap() {
     priority: page === "" ? 1.0 : 0.8,
   }));
 
-  // The India city pages and the 20 pages under /solutions/<category>/ are noindex
-  // on the global site (copies of timewatchindia.com), so they are not listed here.
-  // Only the /solutions hub itself is, via staticPages above.
+  // -------- SOLUTION SUB-PAGES --------
+  const solutionSlugs = [
+    "solutions/facility-membership-management/canteen-management-system",
+    "solutions/facility-membership-management/gym-management-solution",
+    "solutions/workforce-hr-solutions/cloud-attendance-payroll-software",
+    "solutions/workforce-hr-solutions/geo-fencing-mobile-punch",
+    "solutions/workforce-hr-solutions/field-staff-tracking-solution",
+    "solutions/inspection-detection-solutions/advanced-x-ray-baggage-screening",
+    "solutions/inspection-detection-solutions/dfmd-door-frame-metal-detectors",
+    "solutions/inspection-detection-solutions/explosive-narcotics-detector",
+    "solutions/inspection-detection-solutions/hand-held-metal-detector-tw-hh100",
+    "solutions/inspection-detection-solutions/timescan-cargo-vehicle-inspection-system",
+    "solutions/inspection-detection-solutions/under-vehicle-surveillance-system-uvss-tw3300",
+    "solutions/inspection-detection-solutions/walk-through-metal-detector",
+    "solutions/security-screening-solutions/access-control-system-terminals",
+    "solutions/security-screening-solutions/advanced-x-ray-baggage-screening",
+    "solutions/security-screening-solutions/dfmd-door-frame-metal-detectors",
+    "solutions/security-screening-solutions/explosive-narcotics-detector",
+    "solutions/security-screening-solutions/timescan-cargo-vehicle-inspection-system",
+    "solutions/security-screening-solutions/under-vehicle-surveillance-system-uvss-tw3300",
+    "solutions/visitor-access-management/crowd-management-solutions-turnstile-gates-flap-barriers",
+    "solutions/visitor-access-management/what-is-a-visitor-management-system",
+  ];
+
+  const solutionUrls = solutionSlugs.map((slug) => ({
+    url: `${baseUrl}/${slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.75,
+  }));
 
   // -------- (guides) PAGES (Nested Folder Scan) --------
   const howItWorksDir = path.join(
@@ -92,6 +120,7 @@ export default async function sitemap() {
   // -------- FINAL RETURN --------
   return [
     ...staticUrls,
+    ...solutionUrls,
     ...howItWorksUrls,
     ...categoryUrls,
     ...subcategoryUrls,

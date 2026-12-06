@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay, EffectFade } from "swiper/modules";
 
@@ -12,6 +12,11 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 export default function BannerSwiper() {
+  useEffect(() => {
+    const el = document.getElementById("banner-static");
+    if (el) el.style.display = "none";
+  }, []);
+
   return (
     <div className="relative">
       <Swiper
@@ -51,7 +56,6 @@ export default function BannerSwiper() {
                     alt="Features"
                     fill
                     className="object-contain brightness-0 contrast-200"
-                    quality={95}
                     sizes="(max-width: 768px) 80vw, 40vw"
                   />
                 </div>
@@ -64,9 +68,7 @@ export default function BannerSwiper() {
                     alt="time-attendance-device"
                     fill
                     className="object-contain"
-                    quality={95}
-                    priority
-                    sizes="(max-width: 768px) 80vw, 50vw"
+                                        sizes="(max-width: 768px) 80vw, 50vw"
                   />
                 </div>
               </div>
@@ -83,10 +85,10 @@ export default function BannerSwiper() {
               {/* LEFT CONTENT */}
               <div className="flex-1 flex flex-col justify-center">
                 <div className="max-w-[600px]">
-                  <h1 className="text-3xl md:text-6xl font-bold text-primary">
+                  <h2 className="text-3xl md:text-6xl font-bold text-primary">
                     AI Based X-Ray{" "}
                     <span className="text-secondary">Baggage Scanner</span>
-                  </h1>
+                  </h2>
 
                   <hr className="w-1/3 rounded-2xwhatsapp-colorl h-1.5 mt-2 md:h-2 bg-primary border-0 " />
 
@@ -102,9 +104,7 @@ export default function BannerSwiper() {
                     alt="baggage-features"
                     fill
                     className="object-contain"
-                    priority
-                    quality={95}
-                    sizes="(max-width: 768px) 80vw, 40vw"
+                                        sizes="(max-width: 768px) 80vw, 40vw"
                   />
                 </div>
               </div>
@@ -117,9 +117,7 @@ export default function BannerSwiper() {
                     alt="baggage scanner"
                     fill
                     className="object-contain"
-                    priority
-                    quality={95}
-                    sizes="(max-width: 768px) 80vw, 50vw"
+                                        sizes="(max-width: 768px) 80vw, 50vw"
                   />
                 </div>
               </div>
@@ -137,10 +135,10 @@ export default function BannerSwiper() {
               {/* LEFT CONTENT */}
               <div className="flex-1 flex flex-col justify-center">
                 <div className="max-w-[600px]">
-                  <h1 className="text-3xl md:text-6xl font-bold text-primary">
+                  <h2 className="text-3xl md:text-6xl font-bold text-primary">
                     App Download Now <br />
                     <span className="text-secondary">Client Connect</span>
-                  </h1>
+                  </h2>
 
                   <hr className="w-1/3 rounded-2xl h-1.5 mt-2 md:h-2 bg-primary border-0" />
 
@@ -155,8 +153,6 @@ export default function BannerSwiper() {
                     width={180}
                     height={75}
                     className="object-contain mt-2"
-                    quality={90}
-                    priority
                   />
                 </div>
 
@@ -172,7 +168,6 @@ export default function BannerSwiper() {
                       width={110}
                       height={110}
                       className="object-contain border p-2"
-                      quality={95}
                     />
                   </a>
 
@@ -186,7 +181,6 @@ export default function BannerSwiper() {
                       width={110}
                       height={110}
                       className="object-contain border p-2"
-                      quality={95}
                     />
                   </a>
                 </div>
@@ -200,9 +194,7 @@ export default function BannerSwiper() {
                     alt="Client Connect App"
                     fill
                     className="object-contain"
-                    priority
-                    quality={95}
-                    sizes="(max-width: 768px) 80vw, 50vw"
+                                        sizes="(max-width: 768px) 80vw, 50vw"
                   />
                 </div>
               </div>
@@ -221,10 +213,10 @@ export default function BannerSwiper() {
 
               <div className="flex-1 flex flex-col justify-center">
                 <div className="max-w-[600px]">
-                  <h1 className="text-3xl md:text-6xl font-bold text-primary">
+                  <h2 className="text-3xl md:text-6xl font-bold text-primary">
                     Simple way to <br />
                     <span className="text-secondary">Monitor Your Employee</span>
-                  </h1>
+                  </h2>
 
                   <hr className="w-1/3 rounded-2xl h-1.5 mt-2 md:h-2 bg-primary border-0" />
 
@@ -244,7 +236,6 @@ export default function BannerSwiper() {
                       width={110}
                       height={110}
                       className="object-contain border p-2"
-                      quality={95}
                     />
                   </a>
 
@@ -258,7 +249,6 @@ export default function BannerSwiper() {
                       width={110}
                       height={110}
                       className="object-contain border p-2"
-                      quality={95}
                     />
                   </a>
                 </div>
@@ -271,9 +261,7 @@ export default function BannerSwiper() {
                     alt="mobile-applications"
                     fill
                     className="object-contain"
-                    quality={95}
-                    priority
-                    sizes="(max-width: 768px) 80vw, 50vw"
+                                        sizes="(max-width: 768px) 80vw, 50vw"
                   />
                 </div>
               </div>

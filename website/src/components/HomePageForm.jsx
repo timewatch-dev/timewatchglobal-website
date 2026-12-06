@@ -83,10 +83,11 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
           >
             {/* Name */}
             <div>
-              <label className="block text-sm font-medium text-[#6d6f72] mb-2">
+              <label htmlFor="name" className="block text-sm font-medium text-[#6d6f72] mb-2">
                 Name
               </label>
               <Field
+                id="name"
                 type="text"
                 name="name"
                 placeholder="John"
@@ -130,10 +131,11 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
             </div>
             {/* Email */}
             <div>
-              <label className="block text-sm font-medium text-[#6d6f72] mb-2">
+              <label htmlFor="email" className="block text-sm font-medium text-[#6d6f72] mb-2">
                 Email
               </label>
               <Field
+                id="email"
                 type="email"
                 name="email"
                 placeholder="john@company.com"
@@ -147,11 +149,12 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
             </div>
             {/* type */}
             <div>
-              <label className="block text-sm font-medium text-[#6d6f72] mb-2">
+              <label htmlFor="type" className="block text-sm font-medium text-[#6d6f72] mb-2">
                 Enquiry Type
               </label>
 
               <select
+                id="type"
                 name="type"
                 value={values.type}
                 onChange={(e) => setFieldValue("type", e.target.value)}
@@ -172,10 +175,11 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
 
           {/* Location */}
           <div>
-            <label className="block text-sm font-medium text-[#6d6f72] mb-2">
+            <label htmlFor="location" className="block text-sm font-medium text-[#6d6f72] mb-2">
               Location <span className="font-semibold">{`(Optional)`}</span>
             </label>
             <Field
+              id="location"
               type="text"
               name="location"
               placeholder="Your Location"
@@ -185,10 +189,11 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
 
           {/* Message */}
           <div>
-            <label className="block text-sm font-medium text-[#6d6f72] mb-2">
+            <label htmlFor="message" className="block text-sm font-medium text-[#6d6f72] mb-2">
               Message <span className="font-semibold">{`(Optional)`}</span>
             </label>
             <Field
+              id="message"
               as="textarea"
               rows="3"
               name="message"
@@ -203,7 +208,7 @@ const HomePageForm = ({ col, isRedirect = false, enquiryPage, onSuccess }) => {
             className="cursor-pointer w-full bg-[#d63438] text-white px-8 py-4 rounded-xl font-semibold hover:bg-[#b82c30] transition-all flex items-center justify-center space-x-2"
           >
             <span>Send Message</span>
-            <ArrowRight className="w-5 h-5" />
+            <ArrowRight className="w-5 h-5" aria-hidden="true" />
           </button>
         </Form>
       )}

@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "TimeScan Vehicle & Cargo Inspection System | TimeWatch Infocom",
+  title: "TimeScan Vehicle & Cargo Inspection System | X-Ray Vehicle Scanner | TimeWatch",
   description:
-    "nhance vehicle security with TimeScan cargo & car inspection system. Dual-energy X-ray scanning, high penetration, ALPR integration. Trusted across India & UAE.",
+    "Enhance vehicle security with TimeScan cargo and car inspection system. Dual-energy X-ray scanning, high penetration power, and ALPR integration.",
   alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/timescan-cargo-vehicle-inspection-system",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/timescan-cargo-vehicle-inspection-system",
+  },
+  openGraph: {
+    title: "TimeScan Vehicle & Cargo Inspection System | X-Ray Vehicle Scanner | TimeWatch",
+    description:
+      "Enhance vehicle security with TimeScan cargo and car inspection system. Dual-energy X-ray scanning, high penetration power, and ALPR integration.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/timescan-cargo-vehicle-inspection-system",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/timescan-cargo-vehicle-inspection-system.png",
+        width: 1200,
+        height: 630,
+        alt: "TimeScan Vehicle & Cargo Inspection System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -80,59 +96,21 @@ export default function WalkThroughMetalDetectorTWND800() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Is TimeScan safe for drivers and passengers?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the driver and passengers exit the vehicle during scanning, ensuring zero radiation exposure. TimeScan is fully compliant with international safety standards.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What type of vehicles can TimeScan inspect?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "TimeScan can scan a wide range of vehicles, including cars, vans, buses, and cargo trucks, making it suitable for airports, customs, and high-security sites.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can TimeScan detect drugs or explosives?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeScan uses dual-energy X-ray imaging technology to differentiate organic, inorganic, and metallic substances, allowing it to detect contraband, drugs, and explosives.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can the system integrate with license plate recognition?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeScan supports Automatic License Plate Recognition (ALPR) integration to link vehicles with scanning records for enhanced security management.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is TimeScan suitable for temporary event sites?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, thanks to its compact design and mobile scanning system, TimeScan can be deployed at stadiums, exhibitions, and temporary event checkpoints without requiring heavy construction.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/timescan-cargo-vehicle-inspection-system.png"
@@ -183,7 +161,7 @@ export default function WalkThroughMetalDetectorTWND800() {
             <li>
               <strong>Small Footprint Design</strong> - Requires minimal
               space with no heavy construction, making installation quick
-              and cost-effective.
+              and straightforward.
             </li>
             <li>
               <strong>Dual-Energy Imaging</strong> - Accurately
@@ -278,16 +256,10 @@ export default function WalkThroughMetalDetectorTWND800() {
 
           <ul>
             <li>
-              Trusted by organizations across Delhi, Mumbai, Bangalore,
-              Chennai, Kolkata, Hyderabad, and Ahmedabad.
+              Trusted by organisations at critical facilities worldwide.
             </li>
             <li>
-              Deployed at critical sites in the UAE, Qatar, Saudi Arabia,
-              and Africa.
-            </li>
-            <li>
-              24x7 support and nationwide presence for hassle-free
-              operations.
+              24x7 support and service presence for hassle-free operations.
             </li>
           </ul>
         </SolutionCard>

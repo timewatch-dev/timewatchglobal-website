@@ -56,20 +56,20 @@ const Header = () => {
 
         {/* right side */}
         <div className="flex items-center">
-          <Link href="tel:+971523744121" className="block lg:hidden">
-            <Phone className="text-primary"/>
+          <Link href="tel:+971523744121" aria-label="Call TimeWatch" className="block lg:hidden">
+            <Phone className="text-primary" aria-hidden="true"/>
           </Link>
           <SearchBar />
 
           <button
             onClick={toggleMenu}
             className="rounded-lg  transition-colors duration-200 focus:outline-none  mr-0 md:mr-2 xl:hidden"
-            aria-label="Toggle menu"
+            aria-label="Toggle navigation menu" aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
-              <X size={24} className="text-primary" />
+              <X size={24} className="text-primary" aria-hidden="true" />
             ) : (
-              <Menu size={24} className="text-primary" />
+              <Menu size={24} className="text-primary" aria-hidden="true" />
             )}
           </button>
           <Button asChild className={"hidden md:flex"}>

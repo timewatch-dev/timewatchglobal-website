@@ -2,14 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "TimeScan Vehicle & Cargo Inspection System | TimeWatch Infocom",
-  description: "TimeScan Vehicle & Cargo Inspection System | TimeWatch Infocom",
+  title: "TimeScan Vehicle & Cargo Inspection System | X-Ray Vehicle Scanner | TimeWatch",
+  description:
+    "Enhance vehicle security with TimeScan cargo and vehicle inspection. Dual-energy X-ray scanning, high penetration power, and ALPR integration.",
   alternates: {
     canonical:
-      "/solutions/security-screening-solutions/timescan-cargo-vehicle-inspection-system",
+      "https://www.timewatchglobal.com/solutions/security-screening-solutions/timescan-cargo-vehicle-inspection-system",
+  },
+  openGraph: {
+    title: "TimeScan Vehicle & Cargo Inspection System | X-Ray Vehicle Scanner | TimeWatch",
+    description:
+      "Enhance vehicle security with TimeScan cargo and vehicle inspection. Dual-energy X-ray scanning, high penetration power, and ALPR integration.",
+    url: "https://www.timewatchglobal.com/solutions/security-screening-solutions/timescan-cargo-vehicle-inspection-system",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/timescan-cargo-vehicle-inspection-system.png",
+        width: 1200,
+        height: 630,
+        alt: "TimeScan Vehicle & Cargo Inspection System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -79,59 +96,21 @@ export default function ExplosiveNarcoticsDetector() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Is TimeScan safe for drivers and passengers?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the driver and passengers exit the vehicle during scanning, ensuring zero radiation exposure.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What type of vehicles can TimeScan inspect?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Cars, buses, vans, and cargo box vehicles can all be scanned effectively.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can TimeScan detect drugs or explosives?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, its dual-energy imaging technology helps identify organic, inorganic, and metallic substances, including explosives and narcotics.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can the system integrate with license plate recognition?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeScan supports ALPR integration for automatic vehicle identification.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is it suitable for temporary event sites?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, its small footprint and mobile design make it easy to deploy at stadiums, fairs, and temporary checkpoints.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/timescan-cargo-vehicle-inspection-system.png"
@@ -189,7 +168,7 @@ export default function ExplosiveNarcoticsDetector() {
             <li>
               <strong>Small Footprint Design</strong> - Requires minimal
               space with no heavy construction, making installation quick
-              and cost-effective.
+              and straightforward.
             </li>
             <li>
               <strong>Dual-Energy Imaging</strong> - Accurately
@@ -283,18 +262,8 @@ export default function ExplosiveNarcoticsDetector() {
         <SolutionCard>
           <h2>Why Choose TimeWatch TimeScan?</h2>
           <ul>
-            <li>
-              Trusted by organizations across Delhi, Mumbai, Bangalore,
-              Chennai, Kolkata, Hyderabad, and Ahmedabad.
-            </li>
-            <li>
-              Deployed at critical sites in the UAE, Qatar, Saudi Arabia,
-              and Africa.
-            </li>
-            <li>
-              24x7 support and nationwide presence for hassle-free
-              operations.
-            </li>
+            <li>Trusted by organisations at critical facilities worldwide.</li>
+            <li>24x7 support and service presence for hassle-free operations.</li>
           </ul>
         </SolutionCard>
 

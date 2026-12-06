@@ -2,16 +2,32 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
   title:
-    "Access Control Systems & Biometric Terminals in India & UAE | TimeWatch Infocom",
+    "Access Control Systems & Biometric Terminals | Secure Workplaces | TimeWatch",
   description:
-    "Secure workplaces with TimeWatch Access Control Systems. Biometric face, fingerprint & RFID terminals integrated with HRMS. Trusted in India, Dubai & GCC.",
+    "Secure workplaces with TimeWatch biometric access control systems. Face, fingerprint, and RFID terminals integrated with HRMS. Suitable for offices, factories, and government facilities.",
   alternates: {
     canonical:
-      "/solutions/security-screening-solutions/access-control-system-terminals",
+      "https://www.timewatchglobal.com/solutions/security-screening-solutions/access-control-system-terminals",
+  },
+  openGraph: {
+    title: "Access Control Systems & Biometric Terminals | Secure Workplaces | TimeWatch",
+    description:
+      "Secure workplaces with TimeWatch biometric access control systems. Face, fingerprint, and RFID terminals integrated with HRMS. Suitable for offices, factories, and government facilities.",
+    url: "https://www.timewatchglobal.com/solutions/security-screening-solutions/access-control-system-terminals",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/access-control.png",
+        width: 1200,
+        height: 630,
+        alt: "Access Control Systems & Biometric Terminals | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -61,9 +77,9 @@ export default function AccessControlSystemTerminals() {
         "Yes, all TimeWatch devices integrate with HRMS and payroll systems, ensuring attendance data flows directly into salary processing.",
     },
     {
-      question: "Do these devices work in India and UAE?",
+      question: "Where can these devices be deployed?",
       answer:
-        "Yes, our devices are designed for Indian workplaces (Delhi, Mumbai, Bengaluru, Hyderabad, etc.) and are widely deployed in UAE, Qatar, Oman, and Saudi Arabia.",
+        "TimeWatch access control devices are suitable for workplaces of all types and sizes, including offices, factories, healthcare facilities, and government buildings.",
     },
     {
       question: "What happens if there is a power cut?",
@@ -81,59 +97,21 @@ export default function AccessControlSystemTerminals() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What is an access control system?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "An access control system is a security solution that manages and monitors who can enter or exit a facility or specific zone using biometric or RFID authentication.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can access control integrate with attendance and payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, all TimeWatch devices integrate with HRMS and payroll systems, ensuring attendance data flows directly into salary processing.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Do these devices work in India and UAE?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, our devices are designed for Indian workplaces including Delhi, Mumbai, Bengaluru, and Hyderabad, and are widely deployed in UAE, Qatar, Oman, and Saudi Arabia.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What happens if there is a power cut?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Most terminals come with built-in battery backup to ensure uninterrupted access control during outages.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I manage multiple locations with one system?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, our cloud-based system allows you to control and monitor access across multiple branches from a single dashboard.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/access-control.png"
@@ -165,11 +143,9 @@ export default function AccessControlSystemTerminals() {
             At TimeWatch, we provide a wide range of biometric access
             control terminals - including face recognition, fingerprint,
             RFID, palm vein, and password-based solutions - designed for
-            businesses of all sizes. Whether you’re running a corporate
-            office in Delhi NCR, a manufacturing plant in Bengaluru, or
-            managing government facilities in Dubai or Abu Dhabi, our access
-            control solutions ensure only the right people enter the right
-            zones.
+            businesses of all sizes. Our access control solutions ensure
+            only the right people enter the right zones, across offices,
+            factories, and government facilities worldwide.
           </p>
         </SolutionCard>
 
@@ -197,8 +173,7 @@ export default function AccessControlSystemTerminals() {
             <li>
               <strong>Scalable for Multi-Location Enterprises</strong>
               <br />
-              From Mumbai to Dubai, you can manage multiple offices and
-              factories under one integrated system.
+              Manage multiple offices and factories under one integrated system, from anywhere.
             </li>
             <li>
               <strong>Seamless HRMS & Payroll Integration</strong>
@@ -216,8 +191,7 @@ export default function AccessControlSystemTerminals() {
             <li>
               <strong>Cloud & Mobile Connectivity</strong>
               <br />
-              Monitor and manage access from anywhere - whether you’re in
-              Qatar, Saudi Arabia, or back in Delhi.
+              Monitor and manage access from anywhere.
             </li>
           </ol>
         </SolutionCard>
@@ -269,9 +243,7 @@ export default function AccessControlSystemTerminals() {
             <li>AI-Face4G Handheld Device</li>
           </ul>
           <p>
-            Each terminal is built with Indian workplaces in mind, while
-            also catering to UAE and GCC businesses that demand fast,
-            reliable, and compliant access systems.
+            Each terminal is designed for workplaces that require fast, reliable, and compliant access systems.
           </p>
         </SolutionCard>
 

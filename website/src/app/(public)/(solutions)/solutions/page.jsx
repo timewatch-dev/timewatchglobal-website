@@ -8,7 +8,7 @@ import seoFriendlySlug from "@/lib/seoFriendlySlug";
 export const metadata = {
   title: "Security & Workforce Solutions | TimeWatch",
   description: "TimeWatch solutions for attendance and payroll, access control, entrance automation, visitor management, security screening and parking.",
-  alternates: { canonical: "/solutions" },
+  alternates: { canonical: "https://www.timewatchglobal.com/solutions" },
 };
 
 const page = () => {
@@ -33,7 +33,7 @@ const page = () => {
             <span className="h-0.5 w-5 bg-[#d63438]"></span>
             <span className="font-semibold text-[#ff6b6f]">Discover Our</span>
           </div>
-          <h1 className="mb-5 max-w-3xl text-3xl font-bold md:text-5xl">Best Solutions</h1>
+          <h1 className="mb-5 max-w-3xl text-3xl font-bold md:text-5xl">Our Solutions</h1>
         </div>
       </header>
 

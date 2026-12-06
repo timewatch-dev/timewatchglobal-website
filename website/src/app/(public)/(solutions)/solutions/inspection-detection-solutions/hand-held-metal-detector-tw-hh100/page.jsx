@@ -2,15 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
 
 export const metadata = {
-  title: "Hand Held Metal Detector TW-HH100 | TimeWatch Infocom",
+  title: "Hand Held Metal Detector TW-HH100 | Portable Security Screening | TimeWatch",
   description:
-    "Buy TimeWatch TW-HH100 Hand Held Metal Detector | portable, lightweight, and accurate device for airports, metros, stadiums & corporate offices across India & GCC.",
+    "The TW-HH100 is a lightweight, accurate hand held metal detector for airports, metro stations, stadiums, and corporate offices. Up to 40 hours of battery life.",
   alternates: {
     canonical:
-      "/solutions/inspection-detection-solutions/hand-held-metal-detector-tw-hh100",
+      "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/hand-held-metal-detector-tw-hh100",
+  },
+  openGraph: {
+    title: "Hand Held Metal Detector TW-HH100 | Portable Security Screening | TimeWatch",
+    description:
+      "The TW-HH100 is a lightweight, accurate hand held metal detector for airports, metro stations, stadiums, and corporate offices. Up to 40 hours of battery life.",
+    url: "https://www.timewatchglobal.com/solutions/inspection-detection-solutions/hand-held-metal-detector-tw-hh100",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/Hand-Held-Metal-Detector.png",
+        width: 1200,
+        height: 630,
+        alt: "Hand Held Metal Detector TW-HH100 | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -81,59 +97,21 @@ export default function HandHeldMetalDetectorTWHH100() {
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "What can the TW-HH100 detect?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The TW-HH100 Hand Held Metal Detector can detect metallic weapons, knives, wires, firearms, and other contraband items hidden on individuals or in bags.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Is the TW-HH100 suitable for high-traffic environments like metros or stadiums?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the TW-HH100 is built for continuous use in high-crowd environments such as metro stations, airports, and stadiums without compromising accuracy or speed.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can the TW-HH100 work in silent mode?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the TW-HH100 offers both sound and vibration alarms, allowing discreet detection in sensitive locations such as embassies, courts, and government offices.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "How long does the TW-HH100 battery last?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The TW-HH100 provides up to 40 hours of continuous operation on a single charge, making it ideal for long security shifts.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Where is the TW-HH100 commonly used?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The TW-HH100 is widely used in airports, metro and railway stations, stadiums, schools, shopping malls, corporate offices, and event venues across India and the Gulf region.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
     <>
       {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
+      <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
         />
-      </Head>
+
 
       <SolutionShell
         heroSrc="/images/solutions/Hand-Held-Metal-Detector.png"
@@ -146,8 +124,8 @@ export default function HandHeldMetalDetectorTWHH100() {
           <SolutionMedia className="h-[260px] md:h-[420px]">
             <Image
               src="/images/solutions/sub/hhmd.jpg"
-              alt="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
-              title="Hand Held Metal Detector - TW-HH100 | TimeWatch India"
+              alt="Hand Held Metal Detector TW-HH100 | TimeWatch"
+              title="Hand Held Metal Detector TW-HH100 | TimeWatch"
               fill
               sizes="100"
               className="object-cover"
@@ -155,7 +133,7 @@ export default function HandHeldMetalDetectorTWHH100() {
           </SolutionMedia>
 
           <h2>
-            Hand Held Metal Detector - TW-HH100 | TimeWatch India
+            Hand Held Metal Detector - TW-HH100
           </h2>
 
           <p>
@@ -174,8 +152,7 @@ export default function HandHeldMetalDetectorTWHH100() {
             Engineered for <strong>long-hour operations</strong>, the
             TW-HH100 combines{" "}
             <strong>sensitivity, durability, and ergonomic design</strong>,
-            making it a preferred choice for security professionals in{" "}
-            <strong> India, the Middle East, and the Gulf regions</strong>.
+            making it a preferred choice for security professionals worldwide.
           </p>
         </SolutionCard>
 
@@ -215,34 +192,19 @@ export default function HandHeldMetalDetectorTWHH100() {
           <h2>Real-World Applications</h2>
           <ul>
             <li>
-              <strong>Metro & Railway Stations</strong> - In cities like
-              Delhi, Bengaluru, and Hyderabad, thousands of passengers move
-              daily. The TW-HH100 ensures smooth entry by detecting metallic
-              threats without causing delays.
+              <strong>Metro & Railway Stations</strong> - Thousands of passengers move through these environments daily. The TW-HH100 ensures smooth entry by detecting metallic threats without causing delays.
             </li>
             <li>
-              <strong>Airports</strong> - At Mumbai, Dubai, and Doha
-              airports, where quick turnaround and high passenger volume are
-              critical, the device provides efficient frisking and baggage
-              screening.
+              <strong>Airports</strong> - Where quick turnaround and high passenger volume are critical, the device provides efficient frisking and baggage screening.
             </li>
             <li>
-              <strong>Stadiums & Sports Arenas</strong> -From cricket
-              stadiums in Chennai to football arenas in Kolkata, the
-              TW-HH100 helps prevent prohibited items from entering,
-              ensuring fan safety during large-scale events.
+              <strong>Stadiums & Sports Arenas</strong> - The TW-HH100 helps prevent prohibited items from entering, ensuring fan safety during large-scale events.
             </li>
             <li>
-              <strong>Corporate Offices & IT Parks</strong> - In Gurugram,
-              Bengaluru, and Pune, companies rely on hand-held detectors for
-              visitor and contract staff screening, safeguarding sensitive
-              premises like data centers and server rooms.
+              <strong>Corporate Offices & IT Parks</strong> - Companies rely on hand-held detectors for visitor and contract staff screening, safeguarding sensitive premises like data centres and server rooms.
             </li>
             <li>
-              <strong>Malls, Schools & Event Venues</strong> - Event halls
-              in Abu Dhabi and Qatar, schools in Delhi and Dubai, and
-              shopping malls across India use this device to create safe
-              environments for visitors, staff, and students.
+              <strong>Malls, Schools & Event Venues</strong> - Used to create safe environments for visitors, staff, and students across a wide range of facilities.
             </li>
           </ul>
         </SolutionCard>
@@ -251,17 +213,14 @@ export default function HandHeldMetalDetectorTWHH100() {
           <h2>Why Choose TimeWatch TW-HH100?</h2>
           <ul>
             <li>
-              <strong>Metro & Railway Stations</strong> - In cities like
-              Delhi, Bengaluru, and Hyderabad, thousands of passengers move
-              daily. The TW-HH100 ensures smooth entry by detecting metallic
-              threats without causing delays.
+              <strong>Precision Detection</strong> - Identifies metallic threats quickly, ensuring smooth entry without causing delays.
             </li>
             <li>
               Trusted by{" "}
               <strong>
                 leading airports, metro authorities, and corporates
               </strong>{" "}
-              across India & GCC.
+              worldwide.
             </li>
             <li>
               Designed for both{" "}

@@ -2,16 +2,31 @@ import Image from "next/image";
 import SolutionShell from "@/components/solutions/SolutionShell";
 import { SolutionCard, SolutionMedia } from "@/components/solutions/SolutionBlocks";
 import SolutionFaq from "@/components/solutions/SolutionFaq";
-import Head from "next/head";
-
 export const metadata = {
   title:
-    "Canteen Management System in India | Employee Dining Automation | TimeWatch Infocom",
+    "Canteen Management System | Employee Dining Automation | TimeWatch",
   description:
-    "Automate canteen management with TimeWatch India. Biometric meal access, RFID, cashless dining & real-time reports for corporates, factories, hospitals & universities. Reduce wastage, save costs & improve satisfaction.",
+    "Automate canteen operations with biometric meal access, RFID, cashless dining, and real-time reports. Suitable for corporates, factories, hospitals, and universities.",
   alternates: {
     canonical:
-      "/solutions/facility-membership-management/canteen-management-system",
+      "https://www.timewatchglobal.com/solutions/facility-membership-management/canteen-management-system",
+  },
+  openGraph: {
+    title: "Canteen Management System | Employee Dining Automation | TimeWatch",
+    description:
+      "Automate canteen operations with biometric meal access, RFID, cashless dining, and real-time reports. Suitable for corporates, factories, hospitals, and universities.",
+    url: "https://www.timewatchglobal.com/solutions/facility-membership-management/canteen-management-system",
+    siteName: "TimeWatch",
+    images: [
+      {
+        url: "https://www.timewatchglobal.com/images/solutions/canteen-management-system.png",
+        width: 1200,
+        height: 630,
+        alt: "Canteen Management System | TimeWatch",
+      },
+    ],
+    locale: "en_GB",
+    type: "website",
   },
 };
 
@@ -77,67 +92,26 @@ export default function CanteenManagementSystem() {
     },
   ];
 
-  // 🔒 Hidden SEO Schema FAQ (not shown on page)
   const schemaFaq = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Can the system manage multiple shifts?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, the TimeWatch Canteen Management System works seamlessly with multiple shifts and rosters, ensuring fair meal distribution for employees across all schedules.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can contractors or visitors use the canteen?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, contractors and visitors can securely use the canteen with prepaid RFID cards or temporary access passes managed by the TimeWatch system.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can meal limits be set per employee?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Absolutely. The system allows daily or monthly meal limits to be configured per employee to prevent overuse and ensure fair distribution.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does the system help reduce food wastage?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, by linking with attendance data, the system predicts meal requirements and helps avoid over-preparation, reducing food wastage significantly.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can the canteen system integrate with payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, TimeWatch Canteen Management integrates with payroll to auto-calculate meal allowances or deductions, simplifying billing and accounting.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
   return (
     <>
-      {/* Meta Info & Schema FAQ */}
-      <Head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
-        />
-      </Head>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFaq) }}
+      />
 
       <SolutionShell
         heroSrc="/images/solutions/canteen-management-system.png"
         heroAlt="Canteen Management System"
-        title="Canteen Management System for Corporates, Factories & Institutions in India"
+        title="Canteen Management System for Corporates, Factories, and Institutions"
         intro="Managing canteen operations in a growing organization is not easy. Paper coupons, manual registers, and cash counters often lead to long queues, food wastage, and misuse of facilities."
         related={relatedPages}
       >
@@ -161,24 +135,24 @@ export default function CanteenManagementSystem() {
             TimeWatch’s <strong>Canteen Management System</strong> is
             designed for{" "}
             <strong>
-              Indian corporates, factories, hospitals, and universities,
+              corporates, factories, hospitals, and universities,
             </strong>{" "}
             where thousands of meals are served daily.{" "}
             <strong>
               By combining biometric authentication, RFID cards, cashless
               payments, and real-time reporting,
             </strong>{" "}
-            we make dining simple, secure, and cost-effective for both
+            we make dining simple, secure, and efficient for both
             employees and management.
           </p>
 
           <p>
             Whether it’s a{" "}
-            <strong> factory in Pune with multiple shifts</strong>, a{" "}
-            <strong>university in Delhi with thousands of students</strong>,
+            <strong>factory with multiple shifts</strong>, a{" "}
+            <strong>university with thousands of students</strong>,
             or a{" "}
             <strong>
-              corporate office in Bangalore with multiple cafeterias
+              corporate office with multiple cafeterias
             </strong>
             , our system ensures every meal is tracked, fair, and
             hassle-free.
@@ -187,53 +161,46 @@ export default function CanteenManagementSystem() {
 
         <SolutionCard>
           <h2>Key Features & Real-World Use Cases</h2>
-          <ul class="list-disc pl-6 space-y-2">
+          <ul className="list-disc pl-6 space-y-2">
             <li>
               <strong>Touchless & Secure Meal Access:</strong> Employees can
               use face recognition, fingerprint, or RFID cards to collect
-              meals without coupons. <em>Example:</em> In an IT park in
-              Gurugram, only authorized employees can access the cafeteria,
-              reducing misuse and saving costs.
+              meals without coupons. Only authorised employees can access the
+              cafeteria, reducing misuse and improving accountability.
             </li>
 
             <li>
               <strong>Menu Scheduling & Multi-Shift Support:</strong>{" "}
               Supports 255 menu items and up to 9 meal slots per day
-              (breakfast, lunch, dinner, snacks). <em>Example:</em> A
-              factory in Chennai running 24x7 can easily manage different
-              menus for day and night shifts.
+              (breakfast, lunch, dinner, snacks). Factories running 24x7 can
+              easily manage different menus for day and night shifts.
             </li>
 
             <li>
               <strong>Cashless Transactions with Auto Recharge:</strong>{" "}
-              Employees pay via UPI, prepaid wallet, or RFID card, with
-              instant auto-recharge. <em>Example:</em> In a Delhi corporate
-              office, staff recharge online and skip queues, making lunch
-              breaks faster.
+              Employees pay via prepaid wallet or RFID card, with instant
+              auto-recharge. Staff can recharge online and skip queues,
+              making lunch breaks faster.
             </li>
 
             <li>
               <strong>Real-Time Tracking & Reports:</strong> Every
-              transaction is recorded with user, time, and item details.{" "}
-              <em>Example:</em> In a hospital in Hyderabad, HR tracks staff
-              consumption separately from visitor meals to ensure
-              transparency.
+              transaction is recorded with user, time, and item details.
+              HR teams can track staff consumption separately from visitor
+              meals to ensure transparency.
             </li>
 
             <li>
               <strong>Smart Food Planning & Waste Reduction:</strong> By
               syncing with attendance data, the system predicts the number
-              of meals required daily. <em>Example:</em> A Gujarat factory
-              reduced food wastage by 20% using attendance-linked
-              forecasting.
+              of meals required daily, helping reduce food wastage through
+              attendance-linked forecasting.
             </li>
 
             <li>
               <strong>Integration with Payroll & HRMS:</strong> Meal
               allowances or deductions can be auto-calculated and synced
-              with payroll. <em>Example:</em> In a Bangalore SME, contractor
-              meals are deducted directly from invoices, saving admin
-              effort.
+              with payroll, saving administration effort.
             </li>
           </ul>
         </SolutionCard>
@@ -286,8 +253,7 @@ export default function CanteenManagementSystem() {
               canteen contractors
             </li>
             <li>
-              <strong>Cost Savings</strong> - Reduces wastage & manual
-              errors
+              <strong>Reduced Wastage</strong> - Prevents over-preparation and manual errors
             </li>
             <li>
               <strong>Better Employee Satisfaction</strong> - Dining becomes
