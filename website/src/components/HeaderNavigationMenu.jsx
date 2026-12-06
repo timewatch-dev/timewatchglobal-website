@@ -293,7 +293,8 @@ export function HeaderNavigationMenu() {
                                           className="flex items-center gap-2.5 py-1.5 px-2 rounded-lg hover:bg-gray-50 transition-colors group text-gray-600 hover:text-gray-900"
                                         >
                                           <div className="w-9 h-9 rounded-md bg-white border border-gray-100 flex-shrink-0 overflow-hidden shadow-sm">
-                                            <Image
+                                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                                            <img
                                               src={product.productImage || product.image || PH}
                                               alt={product.productName}
                                               width={36}
