@@ -95,7 +95,7 @@ export function HeaderNavigationMenu() {
           </NavigationMenuTrigger>
           <NavigationMenuContent
             // forceMount
-            className="!w-[96vw] 2xl:!w-[80vw] !-translate-x-[33%] 2xl:!translate-x-[-36%] z-50 !top-[45px] border border-gray-200 bg-gradient-to-br from-white via-white to-primary/5 rounded-b-xl !shadow-2xl p-3"
+            className="!w-[96vw] 2xl:!w-[88vw] !-translate-x-[33%] 2xl:!translate-x-[-36%] z-50 !top-[45px] border border-gray-200 bg-gradient-to-br from-white via-white to-primary/5 rounded-b-xl !shadow-2xl p-3"
           >
             <Tabs
               value={activeTab}
@@ -166,18 +166,31 @@ export function HeaderNavigationMenu() {
                 <TabsContent
                   key={productIndex}
                   value={pro.categoryName}
-                  className="w-full overflow-y-auto max-h-[420px] !mr-0 pr-2"
+                  className="w-full overflow-y-auto max-h-[460px] !mr-0 pr-2"
                 >
-                  <ul className="space-y-4 flex flex-wrap gap-x-10">
+                  <ul
+                    className={
+                      pro.categoryName?.toUpperCase() === "ACCESSORIES"
+                        ? "grid grid-cols-1 gap-y-5"
+                        : "grid grid-cols-[repeat(auto-fill,minmax(270px,1fr))] gap-x-6 gap-y-6"
+                    }
+                  >
                     {pro?.subCategories
                       ?.slice()
                       ?.sort((a, b) => b.products.length - a.products.length)
                       .map((subCat, catIndex) => (
-                        <li key={catIndex} className="w-[22%] min-w-[200px]">
+                        <li key={catIndex}>
                           <span className="text-black font-semibold text-[16px] block mb-2">
                             {subCat.subCategoryName}
                           </span>
 
+                          <div
+                            className={
+                              pro.categoryName?.toUpperCase() === "ACCESSORIES"
+                                ? "grid grid-cols-3 xl:grid-cols-4 gap-x-4"
+                                : ""
+                            }
+                          >
                           {subCat?.products.map((product, subCatIndex) => (
                             <Link
                               key={subCatIndex}
@@ -186,21 +199,22 @@ export function HeaderNavigationMenu() {
                               )}/${seoFriendlySlug(
                                 subCat.subCategoryName
                               )}/${seoFriendlySlug(product.productName)}`}
-                              className="flex items-center gap-3 text-[16px] text-gray-700 hover:text-primary hover:bg-primary/5 rounded-lg px-2 py-1.5 mb-1 transition-colors"
+                              className="flex items-center gap-2.5 text-[14px] text-gray-700 hover:text-primary hover:bg-primary/5 rounded-lg px-2 py-1.5 mb-1 transition-colors"
                             >
                               {/* eslint-disable-next-line @next/next/no-img-element */}
                               <img
                                 src={product.productImage || "/images/placeholder.jpeg"}
                                 alt={product.productName}
-                                width={44}
-                                height={44}
+                                width={40}
+                                height={40}
                                 loading="lazy"
-                                className="w-11 h-11 flex-shrink-0 rounded-md border border-gray-100 bg-white object-contain p-1"
+                                className="w-10 h-10 flex-shrink-0 rounded-md border border-gray-100 bg-white object-contain p-1"
                                 onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/images/placeholder.jpeg"; }}
                               />
                               <span className="leading-tight">{product.productName}</span>
                             </Link>
                           ))}
+                          </div>
                         </li>
                       ))}
                   </ul>
