@@ -253,19 +253,19 @@ export const solutions = [
       {
         subCategory: "Cloud Attendance & Payroll Software",
         subCategoryUrl: "cloud-attendance-payroll-software",
-        subCategoryImage: "/images/solutions/sub/update-software.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_01.jpg"
       },
       {
         subCategory: "geo-fencing-mobile-punch",
         subCategoryUrl: "geo-fencing-mobile-punch",
-        subCategoryImage: "/images/solutions/sub/for-geo-fencing.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_02.jpg"
 
 
       },
       {
         subCategory: "Field Staff Tracking Solution",
         subCategoryUrl: "field-staff-tracking-solution",
-        subCategoryImage: "/images/solutions/sub/live-tracking.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_03.jpg"
 
       },
     ],
@@ -277,7 +277,7 @@ export const solutions = [
       {
         subCategory: "Access Control System Terminals",
         subCategoryUrl: "access-control-system-terminals",
-        subCategoryImage: "/images/solutions/access-control.png"
+        subCategoryImage: "/images/solutions/400-400/timewatch_04.jpg"
       }
 
     ],
@@ -289,13 +289,13 @@ export const solutions = [
       {
         subCategory: "Canteen Management System",
         subCategoryUrl: "canteen-management-system",
-        subCategoryImage: "/images/solutions/sub/canteen-management.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_05.jpg"
 
       },
       {
         subCategory: "Gym Management Solution",
         subCategoryUrl: "gym-management-solution",
-        subCategoryImage: "/images/solutions/Gym-Management-Solution.png"
+        subCategoryImage: "/images/solutions/400-400/timewatch_06.jpg"
 
       }
     ],
@@ -307,12 +307,12 @@ export const solutions = [
       {
         subCategory: "Crowd Management Solutions  Turnstile Gates & Flap Barriers",
         subCategoryUrl: "crowd-management-solutions-turnstile-gates-flap-barriers",
-        subCategoryImage: "/images/solutions/crowd.png"
+        subCategoryImage: "/images/solutions/400-400/timewatch_07.jpg"
       },
       {
         subCategory: "What Is a Visitor Management System",
         subCategoryUrl: "what-is-a-visitor-management-system",
-         subCategoryImage: "/images/solutions/visitor-management-system.png"
+         subCategoryImage: "/images/solutions/400-400/timewatch_08.jpg"
       },
     ],
   },
@@ -323,19 +323,19 @@ export const solutions = [
       {
         subCategory: "Hand Held Metal Detector TW-HH100",
         subCategoryUrl: "hand-held-metal-detector-tw-hh100",
-        subCategoryImage: "/images/solutions/Hand-Held-Metal-Detector.png"
+        subCategoryImage: "/images/solutions/400-400/timewatch_09.jpg"
 
       },
       {
         subCategory: "Walk Through Metal Detector",
         subCategoryUrl: "walk-through-metal-detector",
-         subCategoryImage: "/images/solutions/Walk-Through-Metal-Detector.png"
+         subCategoryImage: "/images/solutions/400-400/timewatch_10.jpg"
       },
       
       {
         subCategory: "Advanced X-Ray Baggage Screening",
         subCategoryUrl: "advanced-x-ray-baggage-screening",
-        subCategoryImage: "/images/solutions/baggage-scanner2.png"
+        subCategoryImage: "/images/solutions/400-400/timewatch_11.jpg"
       },
       // {
       //   subCategory: "DFMD (Door Frame Metal Detectors)",
@@ -345,19 +345,19 @@ export const solutions = [
       {
         subCategory: "Explosive & Narcotics Detector",
         subCategoryUrl: "explosive-narcotics-detector",
-        subCategoryImage: "/images/solutions/sub/narcotics-breaf.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_12.jpg"
        
       },
       {
         subCategory: "TimeScan Cargo & Vehicle Inspection System",
         subCategoryUrl: "timescan-cargo-vehicle-inspection-system",
-        subCategoryImage: "/images/solutions/sub/cargo-canner.jpg"
+        subCategoryImage: "/images/solutions/400-400/timewatch_13.jpg"
       
       },
       {
         subCategory: "Under Vehicle Surveillance System (UVSS) - TW3300",
         subCategoryUrl: "under-vehicle-surveillance-system-uvss-tw3300",
-          subCategoryImage: "/images/solutions/sub/uvss.jpg"
+          subCategoryImage: "/images/solutions/400-400/timewatch_14.jpg"
          
       },
     ],

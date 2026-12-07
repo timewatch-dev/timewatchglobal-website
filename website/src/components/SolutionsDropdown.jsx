@@ -77,19 +77,19 @@ export default function SolutionsDropdown({ getLinkClass }) {
         </Link>
       </NavigationMenuTrigger>
 
-      <NavigationMenuContent className="p-0 !border-0 -translate-x-[46%]">
+      <NavigationMenuContent className="!w-[90vw] 2xl:!w-[72vw] !fixed !left-1/2 !-translate-x-1/2 z-50 !top-[75px] !p-0 !border-0 !shadow-none">
         <div
-          className="bg-white border border-gray-100 shadow-2xl rounded-2xl overflow-hidden"
-          style={{ width: 860 }}
+          className="bg-white border border-gray-200 shadow-2xl rounded-2xl overflow-hidden"
+          style={{ width: "100%" }}
         >
           <div className="flex">
             {/* ── Left sidebar ── */}
             <div
               className="bg-[#f8f9fb] border-r border-gray-100 flex-shrink-0 flex flex-col"
-              style={{ width: 240 }}
+              style={{ width: 300 }}
             >
               <div className="px-4 pt-4 pb-2">
-                <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                <span className="text-[11.5px] font-bold uppercase tracking-widest text-gray-400">
                   By Solution
                 </span>
               </div>
@@ -104,26 +104,26 @@ export default function SolutionsDropdown({ getLinkClass }) {
                       key={i}
                       onMouseEnter={() => setActive(sol.category)}
                       className={[
-                        "w-full text-left py-2.5 pl-3 pr-2.5 rounded-lg",
+                        "group w-full text-left py-2.5 pl-3 pr-3 rounded-lg",
                         "flex items-center justify-between gap-2",
-                        "text-[12.5px] font-medium transition-all duration-150",
-                        "border-l-[3px] cursor-pointer",
+                        "text-[14px] font-medium uppercase transition-all duration-150",
+                        "border-l-[3px] border-transparent cursor-pointer",
                         isActive
-                          ? "bg-white shadow-sm border-gray-800 text-gray-900"
-                          : "border-transparent text-gray-500 hover:bg-white/70 hover:text-gray-800",
+                          ? "bg-primary/80 text-white shadow-sm"
+                          : "bg-transparent text-gray-800 hover:text-primary",
                       ].join(" ")}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <SIcon
-                          className={`w-4 h-4 flex-shrink-0 ${
-                            isActive ? "text-gray-700" : "text-gray-400"
+                          className={`w-[18px] h-[18px] flex-shrink-0 ${
+                            isActive ? "text-white" : "text-gray-500 group-hover:text-primary"
                           }`}
                         />
                         <span className="leading-tight">{sol.category}</span>
                       </div>
                       <ChevronRight
-                        className={`w-3.5 h-3.5 flex-shrink-0 transition-opacity ${
-                          isActive ? "opacity-100 text-gray-500" : "opacity-0"
+                        className={`w-4 h-4 flex-shrink-0 transition-opacity ${
+                          isActive ? "opacity-100 text-white" : "opacity-0"
                         }`}
                       />
                     </button>
@@ -135,7 +135,7 @@ export default function SolutionsDropdown({ getLinkClass }) {
               <div className="px-4 py-3 border-t border-gray-100">
                 <Link
                   href="/solutions"
-                  className="flex items-center gap-1.5 text-[12px] font-semibold text-primary hover:underline"
+                  className="flex items-center gap-1.5 text-[13.5px] font-semibold text-primary hover:underline"
                 >
                   All solutions
                   <ArrowRight className="w-3 h-3" />
@@ -148,21 +148,21 @@ export default function SolutionsDropdown({ getLinkClass }) {
               {/* Panel header */}
               <div className="px-6 py-4 border-b border-gray-100 flex items-start justify-between gap-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-lg bg-gray-100 flex items-center justify-center flex-shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-gray-100 border border-primary flex items-center justify-center flex-shrink-0">
                     <Icon className="w-5 h-5 text-gray-600" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-bold text-gray-900 leading-tight">
+                    <p className="text-[16px] font-bold text-gray-900 leading-tight">
                       {activeSolution.category}
                     </p>
-                    <p className="text-[11.5px] text-gray-400 mt-0.5 leading-snug">
+                    <p className="text-[13.5px] text-gray-400 mt-0.5 leading-snug">
                       {meta.description}
                     </p>
                   </div>
                 </div>
                 <Link
                   href={`/solutions/${activeSolution.categoryUrl}`}
-                  className="flex items-center gap-1 text-[12px] font-semibold text-primary hover:underline flex-shrink-0 mt-1"
+                  className="flex items-center gap-1 text-[13.5px] font-semibold text-primary hover:underline flex-shrink-0 mt-1"
                 >
                   Explore
                   <ArrowRight className="w-3 h-3" />
@@ -170,7 +170,7 @@ export default function SolutionsDropdown({ getLinkClass }) {
               </div>
 
               {/* Subcategory image cards */}
-              <div className="p-5 overflow-y-auto max-h-[300px]">
+              <div className="p-5 overflow-y-auto max-h-[480px]">
                 <div className="grid grid-cols-3 gap-3">
                   {activeSolution.subCategories.map((sub, j) => (
                     <Link
@@ -179,21 +179,22 @@ export default function SolutionsDropdown({ getLinkClass }) {
                       className="group rounded-xl border border-gray-100 overflow-hidden hover:border-primary/30 hover:shadow-md transition-all duration-200"
                     >
                       {/* Image */}
-                      <div className="h-[88px] bg-gray-50 overflow-hidden">
+                      <div className="relative aspect-[3/2] bg-gray-50 overflow-hidden">
                         <Image
                           src={sub.subCategoryImage}
                           alt={sub.subCategory}
-                          width={220}
-                          height={88}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          fill
+                          sizes="(min-width: 1536px) 400px, 360px"
+                          quality={90}
+                          className="object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
                       {/* Label */}
                       <div className="px-3 py-2.5 flex items-center justify-between gap-1 bg-white">
-                        <span className="text-[11.5px] text-gray-700 group-hover:text-gray-900 transition-colors leading-snug line-clamp-2">
+                        <span className="text-[15.5px] text-gray-700 group-hover:text-gray-900 transition-colors leading-snug line-clamp-2">
                           {sub.subCategory}
                         </span>
-                        <ChevronRight className="w-3.5 h-3.5 text-gray-300 group-hover:text-gray-600 flex-shrink-0 transition-colors" />
+                        <ChevronRight className="w-3.5 h-3.5 text-primary flex-shrink-0 transition-colors" />
                       </div>
                     </Link>
                   ))}

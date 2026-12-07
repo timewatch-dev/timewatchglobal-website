@@ -506,6 +506,7 @@ export const getUaeAllFormatProducts = asyncHandler(async (req, res) => {
           $push: {
             productName: "$productName",
             productSlug: "$productSlug",
+            productImage: "$productImage",
           },
         },
       },
@@ -534,6 +535,15 @@ export const getUaeAllFormatProducts = asyncHandler(async (req, res) => {
       },
     },
   ]);
+
+  for (const cat of products) {
+    for (const sub of cat.subCategories) {
+      sub.products = sub.products.map((p) => ({
+        ...p,
+        productImage: withImageUrl(p.productImage),
+      }));
+    }
+  }
 
   res.json({ success: true, count: products.length, products });
 });
