@@ -77,7 +77,7 @@ export default function SolutionsDropdown({ getLinkClass }) {
         </Link>
       </NavigationMenuTrigger>
 
-      <NavigationMenuContent className="!w-[90vw] 2xl:!w-[72vw] !fixed !left-1/2 !-translate-x-1/2 z-50 !top-[75px] !p-0 !border-0 !shadow-none">
+      <NavigationMenuContent className="!w-[90vw] 2xl:!w-[72vw] !fixed !left-1/2 !-translate-x-1/2 z-50 !top-[75px] !p-0 !border-0 !shadow-2xl rounded-2xl">
         <div
           className="bg-white border border-gray-200 shadow-2xl rounded-2xl overflow-hidden"
           style={{ width: "100%" }}
