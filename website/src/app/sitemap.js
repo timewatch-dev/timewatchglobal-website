@@ -1,6 +1,10 @@
 import path from "path";
 import { scanFolder } from "@/lib/scanFolder";
 import { SITE_URL as baseUrl, fetchProductTree } from "@/lib/productTree";
+import { hreflangResolver } from "@/lib/hreflang";
+
+// Refresh hourly so cross-site hreflang follows product changes on sister sites.
+export const revalidate = 3600;
 
 export default async function sitemap() {
   const categories = await fetchProductTree();
@@ -118,6 +122,7 @@ export default async function sitemap() {
   }
 
   // -------- FINAL RETURN --------
+  const hreflang = await hreflangResolver(baseUrl);
   return [
     ...staticUrls,
     ...solutionUrls,
@@ -125,5 +130,8 @@ export default async function sitemap() {
     ...categoryUrls,
     ...subcategoryUrls,
     ...productUrls,
-  ];
+  ].map((entry) => {
+    const alternates = hreflang(entry.url);
+    return alternates ? { ...entry, alternates } : entry;
+  });
 }

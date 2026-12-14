@@ -36,9 +36,6 @@ export const metadata = {
   },
   alternates: {
     canonical: PAGE_URL,
-    languages: {
-      "x-default": PAGE_URL,
-    },
   },
   openGraph: {
     type: "article",
