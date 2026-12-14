@@ -174,48 +174,11 @@ export default function BiometricAttendanceHyderabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Hyderabad",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Face attendance machines in Hyderabad work accurately with masks, glasses and changing lighting conditions.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric machine is best for factories in Hyderabad",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Hyderabad often prefer fingerprint attendance machines for reliable shift based attendance and overtime tracking.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I track attendance across multiple branches in Hyderabad",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Cloud based attendance systems allow companies to monitor employee attendance across multiple branches in and around Hyderabad.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll software",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. All biometric attendance data including late marks, shifts and overtime syncs automatically with payroll software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the cost of biometric attendance machines in Hyderabad",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Biometric attendance machines in Hyderabad usually start at around six thousand rupees and vary based on features like face or fingerprint recognition.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -353,9 +316,7 @@ export default function BiometricAttendanceHyderabad() {
                   <p>
                     The Fingerprint Attendance Machine in Hyderabad is also
                     preferred by small businesses and retail stores because it
-                    is cost effective and easy to maintain. This keyword is
-                    included more than six times across the page to support SEO
-                    ranking.
+                    is cost effective and easy to maintain.
                   </p>
                 </div>
               </div>
@@ -557,7 +518,7 @@ export default function BiometricAttendanceHyderabad() {
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
         />
       </main>
     </>

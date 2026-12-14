@@ -239,48 +239,11 @@ export default function BiometricAttendanceHyderabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Pune?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, face attendance machines in Pune work accurately even when employees are wearing masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric machine is best for factories in Pune?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Pune generally prefer fingerprint attendance machines because they are durable and ideal for shift based attendance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can biometric attendance be used across multiple Pune branches?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Cloud based biometric attendance systems allow companies to manage attendance across multiple Pune offices from a single dashboard.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, biometric attendance data including leave, late marks, and overtime integrates automatically with payroll software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of biometric attendance machines in Pune?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Attendance machines in Pune usually start around six thousand rupees depending on the type of biometric technology.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -440,11 +403,6 @@ export default function BiometricAttendanceHyderabad() {
                       </li>
                     ))}
                   </ul>
-                  <p>
-                    This keyword appears more than six times throughout the
-                    content to support strong SEO performance without sounding
-                    repetitive.
-                  </p>
                 </div>
               </div>
 
@@ -473,10 +431,9 @@ export default function BiometricAttendanceHyderabad() {
                     ))}
                   </ul>
                   <p>
-                    The Fingerprint Attendance Machine in Mumbai is durable,
+                    The Fingerprint Attendance Machine in Pune is durable,
                     long lasting and suitable for Indian work environments where
-                    dust, heat or rough usage may affect other systems. This
-                    keyword is used more than six times naturally.
+                    dust, heat or rough usage may affect other systems.
                   </p>
                 </div>
               </div>
@@ -714,7 +671,7 @@ export default function BiometricAttendanceHyderabad() {
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
         />
       </main>
     </>

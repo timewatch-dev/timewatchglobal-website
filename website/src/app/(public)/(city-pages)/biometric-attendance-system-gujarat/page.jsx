@@ -239,48 +239,11 @@ export default function BiometricAttendanceGujarat() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Gujarat?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, face attendance machines in Gujarat work accurately even when employees wear masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric machine is best for factories in Gujarat?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Gujarat prefer fingerprint attendance machines because they provide secure and accurate shift-based tracking.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can biometric attendance work across multiple locations in Gujarat?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, cloud attendance systems allow companies to manage employee attendance across multiple Gujarat branches in real time.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll software?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, biometric attendance data, including shifts, overtime and leave, integrates automatically with payroll software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of biometric attendance machines in Gujarat?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Attendance machines in Gujarat typically start at around six thousand rupees depending on features and biometric technology.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -462,11 +425,6 @@ export default function BiometricAttendanceGujarat() {
                     </li>
                   ))}
                 </ul>
-
-                <p className="pt-2">
-                  The Face Attendance Machine in Gujarat keyword appears more
-                  than six times across the page for strong SEO performance.
-                </p>
               </div>
             </div>
 
@@ -497,10 +455,6 @@ export default function BiometricAttendanceGujarat() {
                     </li>
                   ))}
                 </ul>
-                <p>
-                  The Fingerprint Attendance Machine in Gujarat keyword also
-                  appears more than six times to strengthen ranking.
-                </p>
               </div>
             </div>
           </div>
@@ -727,7 +681,7 @@ export default function BiometricAttendanceGujarat() {
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
     </div>
   );

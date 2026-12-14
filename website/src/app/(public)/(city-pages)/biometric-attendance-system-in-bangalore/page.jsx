@@ -1,5 +1,4 @@
 import React from "react";
-import Head from "next/head";
 import {
   Clock,
   Shield,
@@ -55,7 +54,7 @@ export default function BiometricAttendanceBangalore() {
       icon: Camera,
       title: "Face Attendance Machine in Bangalore",
       value:
-        "A Face Attendance Machine in Bangalore is now one of the most popular attendance solutions among IT companies, startups, hospitals and coworking spaces. It uses AI powered face recognition to verify employees instantly, even during peak entry hours. The Face Attendance Machine in Bangalore works perfectly with masks, glasses and varying lighting conditions, making it suitable for modern offices. It is widely used in: IT companies in Electronic City Corporate offices in Whitefield Startups in HSR Layout and Koramangala Hospitals in JP Nagar and Indiranagar Co working spaces across the city The keyword Face Attendance Machine in Bangalore has been placed more than six times naturally to support SEO ranking.",
+        "A Face Attendance Machine in Bangalore is now one of the most popular attendance solutions among IT companies, startups, hospitals and coworking spaces. It uses AI powered face recognition to verify employees instantly, even during peak entry hours. The Face Attendance Machine in Bangalore works perfectly with masks, glasses and varying lighting conditions, making it suitable for modern offices. It is widely used in: IT companies in Electronic City Corporate offices in Whitefield Startups in HSR Layout and Koramangala Hospitals in JP Nagar and Indiranagar Co working spaces across the city.",
       color: "from-primary to-[#b82c30]",
       featured: true,
     },
@@ -63,7 +62,7 @@ export default function BiometricAttendanceBangalore() {
       icon: Fingerprint,
       title: "Fingerprint Attendance Machine in Bangalore",
       value:
-        "The Fingerprint Attendance Machine in Bangalore continues to be a preferred option for factories, industrial units, warehouses and manufacturing plants. It provides high accuracy and is affordable for small and medium businesses. It prevents buddy punching and ensures attendance data is reliable for payroll. It is commonly used in: Peenya Industrial Area Hosur Road factories Bidadi and Tumkur manufacturing units Logistics companies in Yeshwanthpur Workshops in Bommasandra The keyword Fingerprint Attendance Machine in Bangalore has been included more than six times across the page naturally.",
+        "The Fingerprint Attendance Machine in Bangalore continues to be a preferred option for factories, industrial units, warehouses and manufacturing plants. It provides high accuracy and is affordable for small and medium businesses. It prevents buddy punching and ensures attendance data is reliable for payroll. It is commonly used in: Peenya Industrial Area Hosur Road factories Bidadi and Tumkur manufacturing units Logistics companies in Yeshwanthpur Workshops in Bommasandra.",
       color: "from-primary to-[#b82c30]",
       featured: true,
     },
@@ -198,48 +197,11 @@ export default function BiometricAttendanceBangalore() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Bangalore offices",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Face recognition attendance machines in Bangalore work accurately even when employees wear masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which attendance machine is better for factories in Bangalore",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Bangalore usually prefer fingerprint attendance machines for reliable shift tracking and accuracy.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I manage attendance across multiple Bangalore branches",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Cloud attendance systems allow real time monitoring across multiple offices and worksites in Bangalore.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does the biometric system integrate with payroll",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. All biometric attendance data including shifts, leave and overtime sync automatically with payroll calculations.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of biometric attendance machines in Bangalore",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Biometric attendance machine prices in Bangalore start at around six thousand rupees depending on features such as face or fingerprint recognition.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   const facePoints = [
@@ -437,11 +399,6 @@ export default function BiometricAttendanceBangalore() {
                       </li>
                     ))}
                   </ul>
-
-                  <p className="pt-2">
-                    The keyword Face Attendance Machine in Bangalore has been
-                    placed more than six times naturally to support SEO ranking.
-                  </p>
                 </div>
               </div>
 
@@ -474,11 +431,6 @@ export default function BiometricAttendanceBangalore() {
                       </li>
                     ))}
                   </ul>
-
-                  <p className="pt-2">
-                    The keyword Fingerprint Attendance Machine in Bangalore has
-                    been included more than six times across the page naturally.
-                  </p>
                 </div>
               </div>
             </div>
@@ -574,9 +526,6 @@ export default function BiometricAttendanceBangalore() {
                 <div className="">
                   <p className="flex gap-2">
                    A Face Attendance Machine in Bangalore is an AI powered device that verifies employee identity using advanced facial recognition. It is ideal for businesses with heavy entry traffic such as tech parks and corporate offices. It offers contactless, fast and accurate attendance, even in low light or crowded entrances. The system is widely used in Bangalore’s IT, healthcare, education and startup sectors.</p>
-                   <p className="mt-4">
-                      A Face Attendance Machine in Bangalore is an AI powered device that verifies employee identity using advanced facial recognition. It is ideal for businesses with heavy entry traffic such as tech parks and corporate offices. It offers contactless, fast and accurate attendance, even in low light or crowded entrances. The system is widely used in Bangalore’s IT, healthcare, education and startup sectors.
-                   </p>
                 </div>
               </div>
             </div>
@@ -671,7 +620,7 @@ export default function BiometricAttendanceBangalore() {
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
     </div>
   );

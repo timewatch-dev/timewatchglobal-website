@@ -109,7 +109,7 @@ export default function BiometricAttendancePage() {
       icon: Camera,
       title: "Face Recognition Attendance System",
       value:
-        "The Face Attendance Machine is now one of the most preferred attendance solutions in India. It is fast, accurate and completely touchless which makes it ideal for high traffic offices and sensitive environments like hospitals. Face Attendance Machines work even with masks and low lighting. They are used in corporate offices, IT companies, schools, co working spaces and government institutions. To grow your visibility, the page now includes the keyword Face Attendance Machine a minimum of six times in natural places.",
+        "The Face Attendance Machine is now one of the most preferred attendance solutions in India. It is fast, accurate and completely touchless which makes it ideal for high traffic offices and sensitive environments like hospitals. Face Attendance Machines work even with masks and low lighting. They are used in corporate offices, IT companies, schools, co working spaces and government institutions.",
       color: "from-primary to-[#b82c30]",
       featured: true,
     },
@@ -533,9 +533,7 @@ export default function BiometricAttendancePage() {
               <p className="text-white">
                 TimeWatch provides biometric attendance solutions in Delhi NCR,
                 Mumbai, Bengaluru, Hyderabad, Chennai, Pune, Ahmedabad, Kolkata,
-                Surat and Jaipur. Each city will have its own SEO optimized
-                landing page which links back to this main India page for
-                stronger ranking power.
+                Surat and Jaipur.
               </p>
             </div>
           </div>
@@ -618,49 +616,12 @@ export default function BiometricAttendancePage() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "What is the most reliable biometric attendance machine in India",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Face recognition based biometric attendance machines are the most reliable choice for Indian workplaces because they are fast, accurate and touchless.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Does face attendance work with masks",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. TimeWatch face recognition devices can identify users correctly even when they are wearing masks.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Can attendance be monitored for multiple branches",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. TimeWatch cloud attendance software provides real time sync for all branch locations across India.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Does biometric attendance integrate with payroll",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Yes. Biometric attendance data syncs automatically with payroll, leave, overtime and shift calculations.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "What is the price of biometric attendance machines in India",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Biometric attendance devices start around six thousand rupees and the final price depends on features such as face recognition, fingerprint mode and cloud integration.",
-                },
-              },
-            ],
-          }),
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          }).replace(/</g, "\\u003c"),
         }}
       />
     </div>

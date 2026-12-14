@@ -240,48 +240,11 @@ export default function BiometricAttendanceHyderabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Jaipur?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, face attendance machines in Jaipur work accurately even when employees are wearing masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric system is best for factories in Jaipur?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Jaipur commonly use fingerprint attendance machines because they provide secure and accurate attendance for shift workers.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can biometric attendance be used across multiple branches in Jaipur?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, cloud attendance systems allow companies to manage employee attendance across multiple branches in and around Jaipur.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, biometric attendance systems sync attendance, leave and overtime data with payroll software for accurate salary processing.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the cost of biometric attendance machines in Jaipur?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Attendance machines in Jaipur generally start at around six thousand rupees depending on the biometric technology and features.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -447,9 +410,7 @@ export default function BiometricAttendanceHyderabad() {
                   <p>
                     The Face Attendance Machine in Jaipur works even when
                     employees wear masks or glasses. It handles large employee
-                    volumes with ease and reduces queues during peak hours. This
-                    keyword appears more than six times naturally throughout the
-                    page.
+                    volumes with ease and reduces queues during peak hours.
                   </p>
                 </div>
               </div>
@@ -483,8 +444,7 @@ export default function BiometricAttendanceHyderabad() {
                   </ul>
                   <p>
                     A Fingerprint Attendance Machine in Jaipur is preferred for
-                    its reliability, security and ease of use. It also appears
-                    naturally across the content more than six times.
+                    its reliability, security and ease of use.
                   </p>
                 </div>
               </div>
@@ -721,7 +681,7 @@ export default function BiometricAttendanceHyderabad() {
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
         />
       </main>
     </>

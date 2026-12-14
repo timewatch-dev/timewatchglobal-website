@@ -277,48 +277,11 @@ export default function BiometricAttendanceHyderabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face recognition work during heavy footfall in Mumbai",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Face attendance systems in Mumbai are designed to verify employees quickly even during peak hours and large crowds.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which attendance machine is best for factories in Navi Mumbai",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories across Navi Mumbai usually prefer fingerprint attendance systems for their accuracy and reliability in industrial environments.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I monitor attendance from different Mumbai branches",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Cloud based biometric systems allow companies to monitor attendance from multiple branches across Mumbai, Navi Mumbai and Thane.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does the machine integrate with payroll software",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Attendance, leave, overtime and shift data sync automatically with payroll software modules.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of biometric attendance machines in Mumbai",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Prices generally start at around six thousand rupees and vary depending on features such as face recognition, fingerprint scanner and cloud compatibility.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -487,9 +450,7 @@ export default function BiometricAttendanceHyderabad() {
                   <p>
                     The Face Attendance Machine in Mumbai is capable of
                     recognizing faces even with masks, glasses or head coverings
-                    which makes it perfect for modern workplaces. This keyword
-                    has been included more than six times across the page to
-                    support ranking.
+                    which makes it perfect for modern workplaces.
                   </p>
                 </div>
               </div>
@@ -521,8 +482,7 @@ export default function BiometricAttendanceHyderabad() {
                   <p>
                     The Fingerprint Attendance Machine in Mumbai is durable,
                     long lasting and suitable for Indian work environments where
-                    dust, heat or rough usage may affect other systems. This
-                    keyword is used more than six times naturally.
+                    dust, heat or rough usage may affect other systems.
                   </p>
                 </div>
               </div>
@@ -778,7 +738,7 @@ export default function BiometricAttendanceHyderabad() {
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
         />
       </main>
     </>

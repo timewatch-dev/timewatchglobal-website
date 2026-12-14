@@ -1,5 +1,4 @@
 import React from "react";
-import Head from "next/head";
 import {
   Clock,
   Shield,
@@ -40,9 +39,9 @@ export const metadata = {
   },
   openGraph: {
     title:
-      "Biometric Attendance System in Chennai | Face Attendance Machine and Fingerprint Attendance Machine",
+      "Biometric Attendance System in Delhi NCR | Face and Fingerprint Attendance Machines",
     description:
-      "TimeWatch provides advanced biometric attendance systems in Chennai including face attendance machines and fingerprint attendance machines.",
+      "TimeWatch provides advanced biometric attendance systems in Delhi NCR including face attendance machines and fingerprint attendance machines.",
     url: "/biometric-attendance-system-delhi-ncr",
     siteName: "TimeWatch",
     type: "website",
@@ -55,7 +54,7 @@ export default function BiometricAttendanceDelhi() {
       icon: Camera,
       title: "Face Attendance Machine in Chennai",
       value:
-        "A Face Attendance Machine in Chennai is one of the most popular choices because it verifies employees instantly without physical contact. It uses advanced AI and infrared sensors to identify faces quickly even during heavy morning footfall in IT parks. This solution is widely used in: IT companies in Tidel Park and DLF IT Park Corporates across Anna Nagar, Nungambakkam and Adyar Hospitals in Velachery, Royapettah and Mylapore Co working spaces in OMR and ECR Educational institutions across Tambaram, Thiruvanmiyur and Kotturpuram It works even with masks, beards, spectacles or changing light. This keyword appears more than six times naturally across the page, supporting long term SEO without keyword stuffing.",
+        "A Face Attendance Machine in Chennai is one of the most popular choices because it verifies employees instantly without physical contact. It uses advanced AI and infrared sensors to identify faces quickly even during heavy morning footfall in IT parks. This solution is widely used in: IT companies in Tidel Park and DLF IT Park Corporates across Anna Nagar, Nungambakkam and Adyar Hospitals in Velachery, Royapettah and Mylapore Co working spaces in OMR and ECR Educational institutions across Tambaram, Thiruvanmiyur and Kotturpuram It works even with masks, beards, spectacles or changing light.",
       color: "from-primary to-[#b82c30]",
       featured: true,
     },
@@ -213,48 +212,11 @@ export default function BiometricAttendanceDelhi() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, face recognition attendance systems in Delhi NCR work even when employees are wearing masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which is better for factories in Delhi NCR, face or fingerprint?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories generally prefer fingerprint based systems while corporate offices choose face recognition attendance devices.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I track attendance for multiple branches in NCR?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. TimeWatch cloud attendance software syncs attendance from Delhi, Noida, Gurgaon, Ghaziabad and Faridabad in real time.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Attendance data syncs with payroll modules including shifts, leave, overtime and compliance.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of a biometric attendance system in Delhi NCR?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Prices start around six thousand rupees and vary based on features such as face recognition, fingerprint mode and cloud connectivity.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   const facePoints = [
@@ -528,11 +490,6 @@ export default function BiometricAttendanceDelhi() {
                     companies in Faridabad, Ghaziabad and Noida still rely
                     heavily on fingerprint based attendance for its reliability
                     and low cost.
-                  </p>
-
-                  <p>
-                    The keyword Fingerprint Attendance Machine in Delhi NCR has
-                    been included more than six times in natural positions.
                   </p>
 
                   {/* <ul className="space-y-4">
@@ -824,7 +781,7 @@ export default function BiometricAttendanceDelhi() {
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
     </div>
   );

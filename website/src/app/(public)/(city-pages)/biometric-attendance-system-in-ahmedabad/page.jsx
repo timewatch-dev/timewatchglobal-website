@@ -1,5 +1,4 @@
 import React from "react";
-import Head from "next/head";
 import {
   Clock,
   Shield,
@@ -207,48 +206,11 @@ export default function BiometricAttendanceAhmedabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Ahmedabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, AI based face recognition works accurately even with masks or glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric attendance machine is best for factories in Ahmedabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Ahmedabad prefer fingerprint attendance machines because they provide secure and accurate shift tracking.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can biometric attendance be used across multiple locations in Ahmedabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, cloud based biometric attendance systems allow organizations to track attendance for all Ahmedabad branches centrally.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, biometric attendance data including shifts, leave, late marks and overtime integrates automatically with payroll software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the price of biometric attendance machines in Ahmedabad?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Attendance machines in Ahmedabad usually begin around six thousand rupees depending on the biometric technology and features.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
   const facePoints = [
     "Corporate offices in Bodakdev, Vastrapur and Prahlad Nagar",
@@ -446,11 +408,6 @@ export default function BiometricAttendanceAhmedabad() {
                       </li>
                     ))}
                   </ul>
-
-                  <p className="pt-2">
-                    The Face Attendance Machine in Ahmedabad keyword appears
-                    more than six times in natural placement across the page.
-                  </p>
                 </div>
               </div>
 
@@ -482,11 +439,6 @@ export default function BiometricAttendanceAhmedabad() {
                       </li>
                     ))}
                   </ul>
-
-                  <p className="pt-2">
-                    This keyword is repeated more than six times in natural
-                    context to strengthen SEO.
-                  </p>
                 </div>
               </div>
             </div>
@@ -743,7 +695,7 @@ export default function BiometricAttendanceAhmedabad() {
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
       />
     </div>
   );

@@ -130,48 +130,11 @@ export default function BiometricAttendanceHyderabad() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does face attendance work with masks in Kolkata?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, face attendance machines in Kolkata work accurately with masks and glasses.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Which biometric attendance system is best for factories in Kolkata?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Factories in Kolkata commonly use fingerprint attendance machines because of their accuracy and durability in shift based environments.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can biometric attendance systems manage multiple branches in Kolkata?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, cloud attendance systems allow companies to manage and monitor attendance across multiple branches in and around Kolkata.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Does biometric attendance integrate with payroll software?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes, biometric attendance systems automatically sync attendance, shift and overtime data with payroll software.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What is the cost of biometric attendance machines in Kolkata?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Prices for biometric attendance machines in Kolkata generally start around six thousand rupees depending on features like face or fingerprint recognition.",
-        },
-      },
-    ],
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: f.answer },
+    })),
   };
 
   return (
@@ -360,10 +323,6 @@ export default function BiometricAttendanceHyderabad() {
                       </li>
                     ))}
                   </ul>
-                  <p>
-                    The Fingerprint Attendance Machine in Kolkata keyword also
-                    appears multiple times to strengthen SEO.
-                  </p>
                 </div>
               </div>
             </div>
@@ -470,7 +429,7 @@ export default function BiometricAttendanceHyderabad() {
         {/* JSON-LD Schema */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
         />
       </main>
     </>
