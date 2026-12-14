@@ -19,7 +19,11 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "TimeWatch",
-  "alternateName": ["TimeWatch India", "TimeWatch UAE", "TimeWatch Arabia"],
+  "alternateName": "TimeWatch Global",
+  "subOrganization": [
+    { "@type": "Organization", "name": "TimeWatch Arabia", "url": "https://www.timewatcharabia.com" },
+    { "@type": "Organization", "name": "TimeWatch UAE", "url": "https://www.timewatchuae.com" },
+  ],
   "url": "https://www.timewatchglobal.com",
   "logo": "https://www.timewatchglobal.com/timewatch-logo.svg",
   "slogan": "Presence perfect",
@@ -42,17 +46,11 @@ const organizationSchema = {
   ],
   "sameAs": [
     "https://www.timewatchindia.com",
-    "https://www.timewatchuae.com",
-    "https://www.timewatcharabia.com",
     "https://www.facebook.com/TimeWatchindia1",
     "https://www.instagram.com/timewatchindiainfocom",
     "https://x.com/timewatchbiome",
     "https://www.youtube.com/@Timewatchinfocomindia",
     "https://www.linkedin.com/company/timewatchindia",
-    "https://www.facebook.com/share/1HSttvzEV1/",
-    "https://www.instagram.com/timewatcharabia",
-    "https://x.com/TimewatchArabia",
-    "https://www.linkedin.com/company/timewatch-arabia/",
   ],
 };
 
@@ -61,7 +59,16 @@ export const metadata = {
   title:
     "Biometric Attendance, Baggage Scanners, DFMD, Parking & Security Automation Solutions | TimeWatch",
   description:
-    "TimeWatch provides biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions for smart access control and security automation in the UAE, Saudi Arabia, and international markets.",
+    "TimeWatch provides biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions for smart access control and security automation worldwide.",
+  alternates: {
+    canonical: "https://www.timewatchglobal.com/",
+    languages: {
+      "x-default": "https://www.timewatchglobal.com/",
+      "en-IN": "https://www.timewatchindia.com/",
+      "en-SA": "https://www.timewatcharabia.com/",
+      "en-AE": "https://www.timewatchuae.com/",
+    },
+  },
   openGraph: {
     type: "website",
     siteName: "TimeWatch",

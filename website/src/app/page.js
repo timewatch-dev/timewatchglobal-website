@@ -27,7 +27,6 @@ import {
   ChevronDown,
   Headset,
 } from "lucide-react";
-import HeroSection from "@/components/HeroSection";
 import HomePageForm from "@/components/HomePageForm";
 import FeaturedProducts from "@/components/products/FeaturedProducts";
 import FeaturesProduct from "@/components/home/FeaturesProduct";
@@ -46,20 +45,9 @@ export const metadata = {
   title:
     "Biometric Attendance, Baggage Scanners, DFMD, Parking & Security Automation Solutions | TimeWatch",
   description:
-    "TimeWatch offers advanced biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions. Your trusted partner for smart access control and security automation in the UAE, Saudi Arabia, and international markets.",
+    "TimeWatch offers advanced biometric attendance systems, baggage scanners, DFMDs, boom barriers, turnstiles, UVSS, ANPR cameras, and parking management solutions. Your trusted partner for smart access control and security automation worldwide.",
   keywords:
     "biometric attendance system, access control system, baggage scanner, DFMD, boom barrier, parking management system, turnstile gate, full height turnstile, flap barrier, swing gate, visitor management system, UHF reader, UVSS, ANPR camera, automatic bollard, spike barrier, tyre killer, road blocker, security automation, AI face recognition, fingerprint attendance machine, palm vein recognition, cloud attendance software, vehicle access control, TimeWatch",
-  alternates: {
-    canonical: "https://www.timewatchglobal.com/",
-    // Reciprocal tags must also be added to timewatchindia.com and timewatchuae.com.
-    // Add timewatcharabia.com (e.g. "en-sa"/"ar-sa") once its role is confirmed.
-    languages: {
-      "en-in": "https://www.timewatchindia.com/",
-      "en-ae": "https://www.timewatchuae.com/",
-      en: "https://www.timewatchglobal.com/",
-      "x-default": "https://www.timewatchglobal.com/",
-    },
-  },
   openGraph: {
     title:
       "TimeWatch - Biometric Attendance, Baggage Scanners, DFMD, Parking & Security Automation Solutions",
@@ -121,12 +109,10 @@ export default async function HomePage() {
     <div>
 
       <main>
+        <h1 className="sr-only">TimeWatch: Biometric Attendance, Baggage Scanners, Entrance Gates &amp; Security Automation Solutions Worldwide</h1>
         <section>
           <BannerSwiper />
         </section>
-        <div className="relative overflow-hidden hidden">
-          <HeroSection />
-        </div>
 
         {/* Product Showcase Slider */}
         {/* <ProductSlider

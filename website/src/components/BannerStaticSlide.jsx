@@ -6,10 +6,10 @@ export default function BannerStaticSlide() {
       <div className="container h-[60vh] md:h-[100vh] 2xl:h-[calc(100vh-80px)] flex flex-col lg:flex-row items-center">
         <div className="flex-1 flex flex-col justify-center">
           <div className="max-w-[600px]">
-            <h1 className="text-3xl md:text-6xl font-bold text-primary">
+            <h2 className="text-3xl md:text-6xl font-bold text-primary">
               TrueFace Series Device{" "}
               <span className="text-secondary">with 2 Year Warranty</span>
-            </h1>
+            </h2>
             <hr className="w-1/3 rounded-2xl h-1.5 mt-2 md:h-2 bg-primary border-0" />
             <p className="text-md md:text-lg text-gray-600 mt-5 leading-relaxed">
               Revolutionary biometric attendance system with advanced HRM
