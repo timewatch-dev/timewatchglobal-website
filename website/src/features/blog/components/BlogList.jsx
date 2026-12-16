@@ -4,6 +4,7 @@ import { useBlogStore } from "@/features/blog/store/useBlogStore";
 import React, { useEffect } from "react";
 import { Calendar, Clock, User, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { cleanBlogSlug } from "@/lib/blogSlug";
 
 const BlogList = () => {
   const { getAllBlog, blogs } = useBlogStore();
@@ -66,7 +67,7 @@ const BlogList = () => {
                 </div>
 
                 <Link
-                  href={`/blogs/${blog.slug}`}
+                  href={`/blogs/${cleanBlogSlug(blog.slug)}`}
                   className="text-[#d63438] hover:text-[#b82c30] font-medium flex items-center"
                 >
                   Read More

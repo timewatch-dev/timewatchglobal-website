@@ -20,7 +20,7 @@ export const metadata = {
     siteName: "TimeWatch",
     images: [
       {
-        url: "https://www.timewatchglobal.com/images/solutions/dfmd.png",
+        url: "https://www.timewatchglobal.com/images/solutions/sub/DFMD.jpg",
         width: 1200,
         height: 630,
         alt: "Door Frame Metal Detector | TimeWatch",
@@ -114,7 +114,7 @@ export default function DfmdDoorFrameMetalDetectors() {
 
 
       <SolutionShell
-        heroSrc="/images/solutions/dfmd.png"
+        heroSrc="/images/solutions/sub/DFMD.jpg"
         heroAlt="Consulting Hero"
         title="Door Frame Metal Detector"
         intro="In today’s world, managing security at busy entry points like airports, metro stations, stadiums, schools, and corporate offices is a growing challenge. TimeWatch brings a reliable, accurate, and easy-to-use solution with its Door Frame Metal Detectors (DFMDs)."

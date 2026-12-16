@@ -29,7 +29,7 @@ export const metadata = {
       "Explore TWLD-TS2700 & TWLD-TS2715 tripod turnstiles with stainless steel design, anti-tailgating sensors, and RFID/biometric integration.",
     images: [
       {
-        url: "https://www.timewatchindia.com/assets/images/tripod-turnstiles-banner.jpg",
+        url: "https://www.timewatchglobal.com/images/landing/twld-ts2700.webp",
         width: 1200,
         height: 630,
         alt: "Tripod Turnstiles by TimeWatch",
@@ -42,7 +42,7 @@ export const metadata = {
     description:
       "TWLD-TS2700 and TWLD-TS2715 tripod turnstiles for reliable access control - SS304 stainless steel, anti-tailgating sensors, biometric integration.",
     images: [
-      "https://www.timewatchindia.com/assets/images/tripod-turnstiles-banner.jpg",
+      "https://www.timewatchglobal.com/images/landing/twld-ts2700.webp",
     ],
   },
   // India-targeted page: not indexed on the global site (served on timewatchindia.com).

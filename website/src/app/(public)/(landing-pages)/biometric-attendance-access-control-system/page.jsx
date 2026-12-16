@@ -32,7 +32,7 @@ export const metadata = {
       "AI-powered Face Recognition, Fingerprint, Palm & Iris Biometric Devices. Cloud-connected, Wi-Fi enabled systems for offices, factories, schools & government facilities.",
     images: [
       {
-        url: "https://www.timewatchindia.com/assets/images/biometrrtic-attendance-banner.jpg",
+        url: "https://www.timewatchglobal.com/images/biometric-attendance-system.png",
         width: 1200,
         height: 630,
         alt: "Biometric Attendance & Access Control Systems by TimeWatch",
@@ -45,7 +45,7 @@ export const metadata = {
     description:
       "AI-powered biometric devices with face, fingerprint, palm & iris recognition. Cloud-connected & Wi-Fi enabled for seamless attendance tracking.",
     images: [
-      "https://www.timewatchindia.com/assets/images/biometric-attendance-banner.jpg",
+      "https://www.timewatchglobal.com/images/biometric-attendance-system.png",
     ],
   },
   alternates: {

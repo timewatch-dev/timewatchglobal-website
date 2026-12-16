@@ -32,7 +32,7 @@ export const metadata = {
       "Explore Full Height Turnstiles, Swing Gates, Tripod Turnstiles, Flap Barriers, and P-Type Gates by TimeWatch - secure, durable, and intelligent access control solutions.",
     images: [
       {
-        url: "https://www.timewatchindia.com/assets/images/entrance-control-banner.jpg",
+        url: "https://www.timewatchglobal.com/images/solutions/entrance-system-home.jpg",
         width: 1200,
         height: 630,
         alt: "Entrance Control Systems by TimeWatch",
@@ -45,7 +45,7 @@ export const metadata = {
     description:
       "Full Height Turnstiles, Swing Gates, Tripod Turnstiles, Flap Barriers & P-Type Gates for secure pedestrian access control.",
     images: [
-      "https://www.timewatchindia.com/assets/images/entrance-control-banner.jpg",
+      "https://www.timewatchglobal.com/images/solutions/entrance-system-home.jpg",
     ],
   },
   alternates: {

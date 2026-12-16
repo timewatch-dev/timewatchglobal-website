@@ -17,7 +17,7 @@ export const metadata = {
     siteName: "TimeWatch",
     images: [
       {
-        url: "https://www.timewatchglobal.com/images/flap-barrier-gate.jpg",
+        url: "https://www.timewatchglobal.com/images/how-it-works/flap-barrier-gate-lanes-hero.webp",
         width: 1200,
         height: 630,
         alt: "Flap Barrier Gate | TimeWatch",
@@ -71,7 +71,7 @@ const productSchema = {
   manufacturer: { "@type": "Organization", name: "TimeWatch" },
   category: "Entrance Control / Speed Lane Gate",
   url: "https://www.timewatchglobal.com/flap-barrier-gate",
-  image: "https://www.timewatchglobal.com/images/flap-barrier-gate.jpg",
+  image: "https://www.timewatchglobal.com/images/how-it-works/flap-barrier-gate-lanes-hero.webp",
   offers: {
     "@type": "Offer",
     availability: "https://schema.org/InStock",

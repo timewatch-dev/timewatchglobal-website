@@ -2,6 +2,8 @@ import path from "path";
 import { scanFolder } from "@/lib/scanFolder";
 import { SITE_URL as baseUrl, fetchProductTree } from "@/lib/productTree";
 import { hreflangResolver } from "@/lib/hreflang";
+import axiosInstance from "@/lib/axiosInstance";
+import { cleanBlogSlug } from "@/lib/blogSlug";
 
 // Refresh hourly so cross-site hreflang follows product changes on sister sites.
 export const revalidate = 3600;
@@ -123,6 +125,26 @@ export default async function sitemap() {
 
   // -------- FINAL RETURN --------
   const hreflang = await hreflangResolver(baseUrl);
+  // -------- BLOG POSTS --------
+  // A failed fetch drops blog URLs but never breaks the sitemap. Legacy slugs
+  // with "|" are listed under their clean URL (see lib/blogSlug.js).
+  let blogUrls = [];
+  try {
+    const res = await axiosInstance.get("/blog?status=published");
+    blogUrls = (res.data?.blogs || [])
+      .filter((b) => b?.slug && (b.status ? b.status === "published" : true))
+      .map((b) => cleanBlogSlug(b.slug))
+      .filter(Boolean)
+      .map((slug) => ({
+        url: `${baseUrl}/blogs/${slug}`,
+        lastModified: new Date(),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      }));
+  } catch (err) {
+    console.error("sitemap: blog fetch failed", err?.message || err);
+  }
+
   return [
     ...staticUrls,
     ...solutionUrls,
@@ -130,6 +152,7 @@ export default async function sitemap() {
     ...categoryUrls,
     ...subcategoryUrls,
     ...productUrls,
+    ...blogUrls,
   ].map((entry) => {
     const alternates = hreflang(entry.url);
     return alternates ? { ...entry, alternates } : entry;

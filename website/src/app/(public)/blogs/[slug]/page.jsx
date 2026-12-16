@@ -4,17 +4,53 @@ import Link from "next/link";
 import axiosInstance from "@/lib/axiosInstance";
 import Image from "next/image";
 import ProductCatCard from "@/features/singleProductByCat/components/ProductCatCard";
+import { notFound, permanentRedirect } from "next/navigation";
+import { cleanBlogSlug } from "@/lib/blogSlug";
+
+const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL || "https://www.timewatchglobal.com";
 
 // ---------- Server-side Data Fetch -----------
+// Returns null only when the API says the blog doesn't exist (404). Any other
+// failure throws, so a brief API outage shows an error instead of a "not
+// found" page Google could index.
 async function getBlog(slug) {
   try {
-    const res = await axiosInstance.get(`/blog/slug/${slug}`, {
-      headers: { "Cache-Control": "no-store" },
-    });
-    return res.data.blog;
+    const res = await axiosInstance.get(
+      `/blog/slug/${encodeURIComponent(slug)}`,
+      { headers: { "Cache-Control": "no-store" } }
+    );
+    return res.data.blog || null;
   } catch (err) {
-    return null;
+    if (err?.response?.status === 404) return null;
+    throw err;
   }
+}
+
+function decodeParam(slug) {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
+// Finds a blog by its stored slug, or by the clean form of a legacy slug
+// that contains "|" (see lib/blogSlug.js).
+async function findBlog(param) {
+  const slug = decodeParam(param);
+  const direct = await getBlog(slug);
+  if (direct) return direct;
+
+  const clean = cleanBlogSlug(slug);
+  if (!clean) return null;
+  const res = await axiosInstance.get(`/blog?status=published`, {
+    headers: { "Cache-Control": "no-store" },
+  });
+  const match = (res.data?.blogs || []).find(
+    (b) => b?.slug && cleanBlogSlug(b.slug) === clean
+  );
+  return match ? getBlog(match.slug) : null;
 }
 
 async function getLatestBlogs() {
@@ -30,21 +66,21 @@ async function getLatestBlogs() {
 
 // ---------- SEO META (SSR) ----------
 export async function generateMetadata({ params }) {
-  const blog = await getBlog(params.slug);
-  // console.log("params", params, blog.slug);
+  const { slug } = await params;
+  const blog = await findBlog(slug);
+  if (!blog) notFound();
 
-  // console.log("seo meta", blog)
-  if (!blog) return { title: "Blog Not Found" };
+  const description = blog.description || blog.summaryDescription || blog.title;
 
   return {
-    title: blog.title,
-    description: blog.description,
+    title: `${blog.title} | TimeWatch`,
+    description,
     alternates: {
-      canonical: `/blogs/${blog.slug}`,
+      canonical: `${BASE_URL}/blogs/${cleanBlogSlug(blog.slug)}`,
     },
     openGraph: {
       title: blog.title,
-      description: blog.description,
+      description,
       images: [{ url: blog.featuredImage }],
     },
   };
@@ -52,17 +88,15 @@ export async function generateMetadata({ params }) {
 
 // ---------- PAGE COMPONENT ----------
 const BlogPage = async ({ params }) => {
-  const blog = await getBlog(params.slug);
-  const latestBlogs = await getLatestBlogs();
-  console.log(":blog", blog?.mainCategorySlug);
+  const { slug } = await params;
+  const blog = await findBlog(slug);
+  if (!blog) notFound();
 
-  if (!blog) {
-    return (
-      <div className="container py-24">
-        <h1 className="text-3xl font-bold">Blog Not Found</h1>
-      </div>
-    );
-  }
+  // Legacy "|" URL (or any non-clean variant) -> one clean URL.
+  const clean = cleanBlogSlug(blog.slug);
+  if (decodeParam(slug) !== clean) permanentRedirect(`/blogs/${clean}`);
+
+  const latestBlogs = await getLatestBlogs();
 
   return (
     <div>
@@ -149,7 +183,7 @@ const BlogPage = async ({ params }) => {
                 {latestBlogs?.slice(0, 4).map((item) => (
                   <Link
                     key={item._id}
-                    href={`/blogs/${item.slug}`}
+                    href={`/blogs/${cleanBlogSlug(item.slug)}`}
                     className="flex gap-3 pb-4 border-b border-gray-100 last:border-b-0"
                   >
                     <div className="w-16 h-16 relative flex-shrink-0 rounded-lg overflow-hidden">

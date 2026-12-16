@@ -9,6 +9,7 @@ import axiosInstance from "@/lib/axiosInstance";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Input } from "@/components/ui/input";
 import { Funnel, X } from "lucide-react";
+import seoFriendlySlug from "@/lib/seoFriendlySlug";
 
 // --- Presentation Component: ProductSkeleton (Client or Server) ---
 // Kept in the same file for simplicity as it's small, but could be a separate file.
@@ -170,6 +171,18 @@ export default function CatLayout({ children }) {
     };
   }, [phoneFilter]);
 
+  // One H1 per listing page, named after the category / sub-category.
+  // (Listing routes render this layout only; their page.jsx output is unused.)
+  const heading = useMemo(() => {
+    if (!cat) return "All Products";
+    const titleCase = (s) =>
+      decodeURIComponent(s).split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+    const category = productCategories.find((c) => seoFriendlySlug(c.categoryName) === cat);
+    if (!subCat) return category?.categoryName || titleCase(cat);
+    const sub = category?.subCategories.find((s) => seoFriendlySlug(s) === subCat);
+    return sub || titleCase(subCat);
+  }, [cat, subCat]);
+
   // If slug is present, render detail page content (Children)
   if (slug) {
     return <div className="">{children}</div>;
@@ -179,6 +192,7 @@ export default function CatLayout({ children }) {
   return (
     <div className="pt-10 bg-gray-50/50">
       <div className="container">
+        <h1 className="text-2xl md:text-3xl font-semibold text-[#6d6f72] mb-4">{heading}</h1>
         {/* Search bar (extracted into its own component for modularity) */}
         <SearchBar
           searchQuery={searchQuery}

@@ -46,7 +46,7 @@ export const metadata = {
     type: "website",
     images: [
       {
-        url: "https://www.timewatchindia.com/assets/img/products/ai-face-t7hd.jpg",
+        url: "https://www.timewatchglobal.com/images/AI-Face-T7HD-front.png",
         width: 1200,
         height: 630,
         alt: "AI-Face-T7HD Portable Face Attendance Device",
@@ -61,7 +61,7 @@ export const metadata = {
     description:
       "Track workforce attendance anywhere with AI-powered face recognition, rugged IP68 design, and all-day power.",
     images: [
-      "https://www.timewatchindia.com/assets/img/products/ai-face-t7hd.jpg",
+      "https://www.timewatchglobal.com/images/AI-Face-T7HD-front.png",
     ],
   },
 };
@@ -71,7 +71,7 @@ const productSchema = {
   "@type": "Product",
   name: "TimeWatch AI-Face-T7HD",
   image: [
-    "https://www.timewatchindia.com/assets/img/products/ai-face-t7hd.jpg",
+    "https://www.timewatchglobal.com/images/AI-Face-T7HD-front.png",
   ],
   description:
     "AI-powered portable face attendance device with IP68 rugged rating, dual cameras, 5050mAh battery backup, 4G SIM support, and group capture. Built for construction, airports, schools, hospitals, factories, and remote sites.",
@@ -230,7 +230,7 @@ const AIFaceT7HDPage = () => {
               {/* <div className="bg-gradient-to-br from-primary/20 to-[#6d6f72]/20 rounded-3xl p-8">
                 <div className="bg-white rounded-2xl shadow-2xl p-4">
                   <Image
-                    src="/images/ai-face-t7hd.jpg"
+                    src="/images/AI-Face-T7HD-front.png"
                     alt="TimeWatch AI-Face-T7HD Portable Face Attendance Device"
                     width={600}
                     height={600}
