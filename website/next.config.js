@@ -205,6 +205,43 @@ const nextConfig = {
           "/products/time-attendance-and-access-control/ai-based-speed-face-series/trueface1l-fp",
         permanent: true,
       },
+
+      // 🔁 Old flat /solutions/<page> URLs (from the previous site, still known
+      // to Google) → their current /solutions/<category>/<page> path. Pages
+      // that exist under two categories go to inspection-detection-solutions.
+      ...[
+        ["walk-through-metal-detector", "inspection-detection-solutions"],
+        ["advanced-x-ray-baggage-screening", "inspection-detection-solutions"],
+        ["hand-held-metal-detector-tw-hh100", "inspection-detection-solutions"],
+        ["under-vehicle-surveillance-system-uvss-tw3300", "inspection-detection-solutions"],
+        ["dfmd-door-frame-metal-detectors", "inspection-detection-solutions"],
+        ["explosive-narcotics-detector", "inspection-detection-solutions"],
+        ["timescan-cargo-vehicle-inspection-system", "inspection-detection-solutions"],
+        ["access-control-system-terminals", "security-screening-solutions"],
+        ["crowd-management-solutions-turnstile-gates-flap-barriers", "visitor-access-management"],
+        ["what-is-a-visitor-management-system", "visitor-access-management"],
+        ["cloud-attendance-payroll-software", "workforce-hr-solutions"],
+        ["field-staff-tracking-solution", "workforce-hr-solutions"],
+        ["geo-fencing-mobile-punch", "workforce-hr-solutions"],
+        ["canteen-management-system", "facility-membership-management"],
+        ["gym-management-solution", "facility-membership-management"],
+      ].map(([page, category]) => ({
+        source: `/solutions/${page}`,
+        destination: `/solutions/${category}/${page}`,
+        permanent: true,
+      })),
+
+      // 🔁 Old top-level product URLs that ranked in Nov 2026 → product pages
+      {
+        source: "/tw-dcld-7000",
+        destination: "/products/parking-and-traffic-control/boom-barrier/tw-dcld-7000",
+        permanent: true,
+      },
+      {
+        source: "/edr-emergency-door-release",
+        destination: "/products/accessories/accessories/edr-emergency-door-release",
+        permanent: true,
+      },
     ];
   },
 };
